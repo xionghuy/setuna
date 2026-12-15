@@ -32,7 +32,6 @@
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.checkBox_autoStartup = new System.Windows.Forms.CheckBox();
             this.checkBox_topMost = new System.Windows.Forms.CheckBox();
-            this.chkSplash = new System.Windows.Forms.CheckBox();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.chkDustBox = new System.Windows.Forms.CheckBox();
             this.label14 = new System.Windows.Forms.Label();
@@ -328,7 +327,6 @@
             // 
             this.groupBox7.Controls.Add(this.checkBox_autoStartup);
             this.groupBox7.Controls.Add(this.checkBox_topMost);
-            this.groupBox7.Controls.Add(this.chkSplash);
             this.groupBox7.Location = new System.Drawing.Point(21, 444);
             this.groupBox7.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.groupBox7.Name = "groupBox7";
@@ -341,36 +339,24 @@
             // checkBox_autoStartup
             // 
             this.checkBox_autoStartup.AutoSize = true;
-            this.checkBox_autoStartup.Location = new System.Drawing.Point(789, 54);
+            this.checkBox_autoStartup.Location = new System.Drawing.Point(405, 54);
             this.checkBox_autoStartup.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.checkBox_autoStartup.Name = "checkBox_autoStartup";
             this.checkBox_autoStartup.Size = new System.Drawing.Size(201, 34);
-            this.checkBox_autoStartup.TabIndex = 9;
+            this.checkBox_autoStartup.TabIndex = 8;
             this.checkBox_autoStartup.Text = "开机自启动";
             this.checkBox_autoStartup.UseVisualStyleBackColor = true;
             // 
             // checkBox_topMost
             // 
             this.checkBox_topMost.AutoSize = true;
-            this.checkBox_topMost.Location = new System.Drawing.Point(405, 54);
+            this.checkBox_topMost.Location = new System.Drawing.Point(39, 54);
             this.checkBox_topMost.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.checkBox_topMost.Name = "checkBox_topMost";
             this.checkBox_topMost.Size = new System.Drawing.Size(231, 34);
-            this.checkBox_topMost.TabIndex = 8;
+            this.checkBox_topMost.TabIndex = 7;
             this.checkBox_topMost.Text = "始终置顶截图";
             this.checkBox_topMost.UseVisualStyleBackColor = true;
-            // 
-            // chkSplash
-            // 
-            this.chkSplash.AutoSize = true;
-            this.chkSplash.Location = new System.Drawing.Point(39, 54);
-            this.chkSplash.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
-            this.chkSplash.Name = "chkSplash";
-            this.chkSplash.Size = new System.Drawing.Size(231, 34);
-            this.chkSplash.TabIndex = 7;
-            this.chkSplash.Text = "显示启动界面";
-            this.toolTip1.SetToolTip(this.chkSplash, "将在启动SETUNA时的几秒钟内显示标志。");
-            this.chkSplash.UseVisualStyleBackColor = true;
             // 
             // groupBox5
             // 
@@ -1800,9 +1786,6 @@
 
 		// Token: 0x0400017E RID: 382
 		private global::System.Windows.Forms.Button btnScrapMenuMove;
-
-		// Token: 0x0400017F RID: 383
-		private global::System.Windows.Forms.CheckBox chkSplash;
 
 		// Token: 0x04000180 RID: 384
 		private global::System.Windows.Forms.Label label14;

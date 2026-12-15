@@ -106,7 +106,6 @@ namespace SETUNA.Main.Option
             {
                 _so.Setuna.DupType = SetunaOption.SetunaOptionData.OpeningType.Capture;
             }
-            _so.Setuna.ShowSplashWindow = chkSplash.Checked;
             _so.Setuna.SelectLineSolid = rdoSelLineTypeSolid.Checked;
             _so.Setuna.SelectLineColorR = picSelectAreaLineColor.BackColor.R;
             _so.Setuna.SelectLineColorG = picSelectAreaLineColor.BackColor.G;
@@ -210,7 +209,6 @@ namespace SETUNA.Main.Option
             {
                 rdoDupCapture.Checked = true;
             }
-            chkSplash.Checked = _so.Setuna.ShowSplashWindow;
         }
 
         // Token: 0x060002D8 RID: 728 RVA: 0x00013F70 File Offset: 0x00012170

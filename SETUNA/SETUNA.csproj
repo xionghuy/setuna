@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\Costura.Fody.4.1.0\build\Costura.Fody.props" Condition="Exists('..\packages\Costura.Fody.4.1.0\build\Costura.Fody.props')" />
+  <Import Project="..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props" Condition="Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -99,11 +99,11 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Costura, Version=4.1.0.0, Culture=neutral, PublicKeyToken=9919ef960d84173d, processorArchitecture=MSIL">
-      <HintPath>..\packages\Costura.Fody.4.1.0\lib\net40\Costura.dll</HintPath>
+    <Reference Include="Costura">
+      <HintPath>..\packages\Costura.Fody.5.7.0\lib\netstandard1.0\Costura.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="Svg, Version=2.2.1.1459, Culture=neutral, PublicKeyToken=12a0bac221edeae2, processorArchitecture=MSIL">
@@ -116,6 +116,24 @@
       <HintPath>..\packages\System.Drawing.PSD.0.1.0\lib\net40\System.Drawing.PSD.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Runtime" />
+    <Reference Include="System.Runtime.InteropServices.WindowsRuntime" />
+    <Reference Include="System.Runtime.WindowsRuntime">
+      <HintPath>$(WinDir)\Microsoft.NET\Framework\v4.0.30319\System.Runtime.WindowsRuntime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows">
+      <HintPath>..\packages\Microsoft.Windows.SDK.Contracts.10.0.19041.1\ref\netstandard2.0\Windows.WinMD</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Foundation.FoundationContract">
+      <HintPath>..\packages\Microsoft.Windows.SDK.Contracts.10.0.19041.1\ref\netstandard2.0\Windows.Foundation.FoundationContract.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Windows.Foundation.UniversalApiContract">
+      <HintPath>..\packages\Microsoft.Windows.SDK.Contracts.10.0.19041.1\ref\netstandard2.0\Windows.Foundation.UniversalApiContract.winmd</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="TgaLib, Version=1.0.2.0, Culture=neutral, processorArchitecture=MSIL">
@@ -246,6 +264,10 @@
       <DependentUpon>ScrapBase.cs</DependentUpon>
     </Compile>
     <Compile Include="Main\ScrapBook.cs" />
+    <Compile Include="Main\ScrapBrush.cs" />
+    <Compile Include="Main\ScrapTools.cs" />
+    <Compile Include="Main\RapidOcr.cs" />
+    <Compile Include="Main\TextRecognition.cs" />
     <Compile Include="Main\ScrapEventArgs.cs" />
     <Compile Include="Main\ScrapKeyPressEventArgs.cs" />
     <Compile Include="Main\ScrapMenuArgs.cs" />
@@ -256,12 +278,6 @@
     <Compile Include="Main\SelLineType.cs" />
     <Compile Include="Main\SetunaListBox.cs">
       <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Main\SplashForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\SplashForm.Designer.cs">
-      <DependentUpon>SplashForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Main\Startup\AutoStartup.cs" />
     <Compile Include="Main\StyleItemEditListBox.cs">
@@ -506,7 +522,6 @@
     <Compile Include="Main\Style\CPreStyles.cs" />
     <Compile Include="Main\Style\CScrapListStyle.cs" />
     <Compile Include="Main\Style\CSeparatorStyle.cs" />
-    <Compile Include="Main\Style\CShowVersionStyle.cs" />
     <Compile Include="Main\Style\CShutDownStyle.cs" />
     <Compile Include="Main\Style\CStyle.cs" />
     <Compile Include="Main\Style\IStyleMenu.cs" />
@@ -562,9 +577,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Main\ScrapBase.resx">
       <DependentUpon>ScrapBase.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\SplashForm.resx">
-      <DependentUpon>SplashForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\CompactScrap.resx">
       <DependentUpon>CompactScrap.cs</DependentUpon>
@@ -701,20 +713,28 @@
   <ItemGroup>
     <EmbeddedResource Include="Plugins\libwebp_x64.dll" />
   </ItemGroup>
+  <Import Project="RapidOCR\RapidOCR.targets" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="..\packages\Fody.6.0.0\build\Fody.targets" Condition="Exists('..\packages\Fody.6.0.0\build\Fody.targets')" />
+  <Import Project="..\packages\Fody.6.8.1\build\Fody.targets" Condition="Exists('..\packages\Fody.6.8.1\build\Fody.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用“NuGet 程序包还原”可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\packages\Fody.6.0.0\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.0.0\build\Fody.targets'))" />
-    <Error Condition="!Exists('..\packages\Costura.Fody.4.1.0\build\Costura.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.4.1.0\build\Costura.Fody.props'))" />
+    <Error Condition="!Exists('..\packages\Fody.6.8.1\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.8.1\build\Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props'))" />
   </Target>
-  <PropertyGroup>
-    <PostBuildEvent>mkdir $(SolutionDir)\publish
-7z a $(TargetName)_$(ConfigurationName)_$(PlatformName).zip $(ProjectDir)$(OutDir)$(TargetFileName) $(ProjectDir)$(OutDir)$(TargetFileName).config
-copy /y $(TargetName)_$(ConfigurationName)_$(PlatformName).zip $(SolutionDir)\publish\$(TargetName)_$(ConfigurationName)_$(PlatformName).zip</PostBuildEvent>
-  </PropertyGroup>
+  <Target Name="PackageSetuna" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(TargetPath);$(TargetPath).config;$(MSBuildProjectFullPath)"
+          Outputs="$(MSBuildProjectDirectory)\..\publish\$(TargetName)_$(ConfigurationName)_$(PlatformName).zip">
+    <PropertyGroup>
+      <SetunaArchive>$(TargetDir)$(TargetName)_$(ConfigurationName)_$(PlatformName).zip</SetunaArchive>
+    </PropertyGroup>
+    <!-- 每次只打包主程序和运行时配置，避免旧版 ZIP 中的 RapidOCR 目录被保留。 -->
+    <Delete Files="$(SetunaArchive)" />
+    <Exec WorkingDirectory="$(TargetDir)"
+          Command="&quot;$(SevenZip)&quot; a &quot;$(SetunaArchive)&quot; &quot;$(TargetFileName)&quot; &quot;$(TargetFileName).config&quot;" />
+    <Copy SourceFiles="$(SetunaArchive)" DestinationFolder="$(MSBuildProjectDirectory)\..\publish" />
+  </Target>
   <PropertyGroup>
     <PreBuildEvent>
     </PreBuildEvent>

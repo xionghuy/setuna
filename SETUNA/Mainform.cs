@@ -106,7 +106,6 @@ namespace SETUNA
             setunaIconMenu.Items.Add(new CCaptureStyle().GetToolStrip());
             setunaIconMenu.Items.Add(new CPasteStyle().GetToolStrip());
             setunaIconMenu.Items.Add(new ToolStripSeparator());
-            setunaIconMenu.Items.Add(new CShowVersionStyle().GetToolStrip());
             setunaIconMenu.Items.Add(new COptionStyle().GetToolStrip());
             setunaIconMenu.Items.Add(new ToolStripSeparator());
             setunaIconMenu.Items.Add(new CShutDownStyle().GetToolStrip());
@@ -619,13 +618,6 @@ namespace SETUNA
             LoadOption();
             OptionApply();
             SaveOption();
-            if (optSetuna.Setuna.ShowSplashWindow)
-            {
-                frmSplash = new SplashForm();
-                base.AddOwnedForm(frmSplash);
-                frmSplash.Show(this);
-                frmSplash.SplashTimer.Start();
-            }
             timPool.Start();
             Mainform.cap_form = new CaptureForm(optSetuna.Setuna);
             IsStart = true;
@@ -944,9 +936,6 @@ namespace SETUNA
         }
 
 
-
-        // Token: 0x040000E1 RID: 225
-        private SplashForm frmSplash;
 
         // Token: 0x040000E2 RID: 226
         public ScrapBook scrapBook;

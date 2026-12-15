@@ -31,7 +31,6 @@ namespace SETUNA.Main.Option
             setunaOption.Setuna.SelectLineColorR = Color.Blue.R;
             setunaOption.Setuna.SelectLineColorG = Color.Blue.G;
             setunaOption.Setuna.SelectLineColorB = Color.Blue.B;
-            setunaOption.Setuna.ShowSplashWindow = true;
             setunaOption.Setuna.SelectLineSolid = false;
             setunaOption.ScrapHotKeyDatas = new Keys[(int)HotKeyID.__Count__] { Keys.Control | Keys.D1, Keys.Control | Keys.D2 };
             setunaOption.ScrapHotKeyEnable = true;
@@ -550,7 +549,6 @@ namespace SETUNA.Main.Option
             setunaOption.Scrap.SubMenuStyles.Add(new CDustBoxStyle().StyleID);
             setunaOption.Scrap.SubMenuStyles.Add(new CDustEraseStyle().StyleID);
             setunaOption.Scrap.SubMenuStyles.Add(new COptionStyle().StyleID);
-            setunaOption.Scrap.SubMenuStyles.Add(new CShowVersionStyle().StyleID);
             setunaOption.Scrap.SubMenuStyles.Add(new CSeparatorStyle().StyleID);
             setunaOption.Scrap.SubMenuStyles.Add(styleID);
             setunaOption.Scrap.SubMenuStyles.Add(styleID2);
@@ -1008,7 +1006,6 @@ namespace SETUNA.Main.Option
             {
                 AppType = SetunaOption.SetunaOptionData.ApplicationType.ApplicationMode;
                 ShowMainWindow = true;
-                ShowSplashWindow = true;
                 SelectLineSolid = true;
                 SelectLineColorR = Color.Blue.R;
                 SelectLineColorG = Color.Blue.G;
@@ -1057,9 +1054,6 @@ namespace SETUNA.Main.Option
 
             // Token: 0x04000142 RID: 322
             public SetunaOption.SetunaOptionData.OpeningType DupType;
-
-            // Token: 0x04000143 RID: 323
-            public bool ShowSplashWindow;
 
             // Token: 0x04000144 RID: 324
             public bool SelectLineSolid;

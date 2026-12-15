@@ -15,6 +15,66 @@ namespace SETUNA.Main
     // Token: 0x02000008 RID: 8
     public sealed partial class ScrapBase : BaseForm
     {
+        private ScrapTools tools;
+        private ScrapBrush brush;
+
+        private Rectangle ImageBounds => new Rectangle(Padding.Left, Padding.Top,
+            Math.Max(1, ClientSize.Width - Padding.Horizontal), Math.Max(1, ClientSize.Height - Padding.Vertical));
+
+        internal void BeginDrawing(DrawingTool tool)
+        {
+            brush = new ScrapBrush(imgView.Size, tool);
+            Cursor = Cursors.Cross;
+            tools.ShowDrawing(true);
+            Activate();
+        }
+
+        internal void UndoStroke()
+        {
+            brush?.Undo();
+            Invalidate();
+            Activate();
+        }
+
+        internal void EndDrawing(bool apply)
+        {
+            var drawing = brush;
+            if (drawing == null)
+            {
+                return;
+            }
+            drawing.End();
+            brush = null;
+            Cursor = Cursors.Default;
+            tools.ShowDrawing(false);
+            if (apply && drawing.HasStrokes)
+            {
+                using (var result = drawing.Render(imgView))
+                {
+                    Image = result;
+                }
+            }
+            Invalidate();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (brush != null)
+            {
+                switch (keyData)
+                {
+                    case Keys.Control | Keys.Z:
+                        UndoStroke();
+                        return true;
+                    case Keys.Enter:
+                    case Keys.Escape:
+                        EndDrawing(keyData == Keys.Enter);
+                        return true;
+                }
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         // Token: 0x14000001 RID: 1
         // (add) Token: 0x06000037 RID: 55 RVA: 0x00003461 File Offset: 0x00001661
         // (remove) Token: 0x06000038 RID: 56 RVA: 0x0000347A File Offset: 0x0000167A
@@ -455,25 +515,18 @@ namespace SETUNA.Main
         // Token: 0x06000065 RID: 101 RVA: 0x00003FC4 File Offset: 0x000021C4
         protected override void OnPaint(PaintEventArgs e)
         {
-            //var width = (int)(imgView.Width * (_scale / 100f));
-            //var height = (int)(imgView.Height * (_scale / 100f));
-            var all = Padding.All;
             e.Graphics.InterpolationMode = _interpolationmode;
-            //e.Graphics.DrawImage(imgView, all, all, width, height);
-
             if (Mainform.Instance.optSetuna.Setuna.BackgroundTransparentEnabled)
             {
                 e.Graphics.Clear(Color.Green);
                 TransparencyKey = Color.Green;
-
-                e.Graphics.DrawImage(imgView, all, all, Width - all * 2, Height - all * 2);
             }
             else
             {
                 e.Graphics.Clear(Color.White);
-
-                e.Graphics.DrawImage(imgView, all, all, Width, Height);
             }
+            e.Graphics.DrawImage(imgView, ImageBounds);
+            brush?.Draw(e.Graphics, ImageBounds);
 
             if (!_solidframe)
             {
@@ -669,6 +722,12 @@ namespace SETUNA.Main
         {
             if (e.Button == MouseButtons.Left)
             {
+                if (brush != null)
+                {
+                    brush.Start(e.Location, ImageBounds);
+                    Invalidate();
+                    return;
+                }
                 DragStart(e.Location);
             }
         }
@@ -676,6 +735,14 @@ namespace SETUNA.Main
         // Token: 0x0600007A RID: 122 RVA: 0x00004414 File Offset: 0x00002614
         private void pnlImg_MouseMove(object sender, MouseEventArgs e)
         {
+            if (brush != null)
+            {
+                if (e.Button == MouseButtons.Left && brush.Move(e.Location, ImageBounds, (ModifierKeys & Keys.Shift) != 0))
+                {
+                    Invalidate();
+                }
+                return;
+            }
             DragMove(e.Location);
         }
 
@@ -684,7 +751,16 @@ namespace SETUNA.Main
         {
             if (e.Button == MouseButtons.Left)
             {
-                DragEnd();
+                if (brush != null)
+                {
+                    brush.Move(e.Location, ImageBounds, (ModifierKeys & Keys.Shift) != 0);
+                    brush.End();
+                    Invalidate();
+                }
+                else if (_dragmode)
+                {
+                    DragEnd();
+                }
             }
         }
 
@@ -798,7 +874,7 @@ namespace SETUNA.Main
         // Token: 0x06000083 RID: 131 RVA: 0x0000460B File Offset: 0x0000280B
         private void ScrapBase_MouseClick(object sender, MouseEventArgs e)
         {
-            if (e.Button == MouseButtons.Right && ScrapSubMenuOpening != null)
+            if (brush == null && e.Button == MouseButtons.Right && ScrapSubMenuOpening != null)
             {
                 ScrapSubMenuOpening(sender, new ScrapMenuArgs(this, null));
             }
@@ -848,6 +924,8 @@ namespace SETUNA.Main
             {
                 return;
             }
+            // 复制、保存或变换图片前先合并当前笔迹。
+            EndDrawing(true);
             _styleClickPoint = clickpoint;
             IsStyleApply = true;
             StyleAppliIndex = 0;
@@ -937,7 +1015,10 @@ namespace SETUNA.Main
         // Token: 0x06000089 RID: 137 RVA: 0x000047E0 File Offset: 0x000029E0
         private void ScrapBase_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            Manager.WClickStyle(this, e.Location);
+            if (brush == null)
+            {
+                Manager.WClickStyle(this, e.Location);
+            }
         }
 
         // Token: 0x0600008A RID: 138 RVA: 0x000047F4 File Offset: 0x000029F4
@@ -977,6 +1058,7 @@ namespace SETUNA.Main
         protected override void OnLocationChanged(EventArgs e)
         {
             base.OnLocationChanged(e);
+            tools?.FollowScrap();
 
             if (ScrapLocationChangedEvent != null)
             {
@@ -987,11 +1069,28 @@ namespace SETUNA.Main
 
         private void ScrapBase_SizeChanged(object sender, EventArgs e)
         {
+            tools?.FollowScrap();
         }
 
         private void ScrapBase_VisibleChanged(object sender, EventArgs e)
         {
             _visible = Visible;
+            if (_visible && imgView != null && Manager != null)
+            {
+                if (tools == null || tools.IsDisposed)
+                {
+                    tools = new ScrapTools(this);
+                }
+                tools.FollowScrap();
+                if (!tools.Visible)
+                {
+                    tools.Show(this);
+                }
+            }
+            else
+            {
+                tools?.Hide();
+            }
         }
 
 

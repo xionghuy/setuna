@@ -12,7 +12,6 @@ namespace SETUNA.Main.Style
             {
                 new CCloseStyle(),
                 new CSeparatorStyle(),
-                new CShowVersionStyle(),
                 new CScrapListStyle(),
                 new CDustBoxStyle(),
                 new CDustEraseStyle(),

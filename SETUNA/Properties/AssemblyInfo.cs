@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Reflection;
 using System.Resources;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("SETUNA")]
+[assembly: InternalsVisibleTo("SETUNATests")]
 [assembly: AssemblyProduct("SETUNA")]
 [assembly: AssemblyCopyright("Copyright (C) 2008 CLEARUP")]
 [assembly: AssemblyTrademark("")]

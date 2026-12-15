@@ -1,0 +1,34 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- 仅在构建时还原。将引擎、模型和许可嵌入主程序，不向输出目录复制旁文件。 -->
+  <PropertyGroup>
+    <SevenZip Condition="'$(SevenZip)' == '' and Exists('$(ProgramW6432)\7-Zip\7z.exe')">$(ProgramW6432)\7-Zip\7z.exe</SevenZip>
+    <SevenZip Condition="'$(SevenZip)' == ''">7z</SevenZip>
+    <RapidOcrCache>$(MSBuildProjectDirectory)\..\packages</RapidOcrCache>
+    <RapidOcrPackage>RapidOCR-json_v0.2.0</RapidOcrPackage>
+    <RapidOcrArchive>$(RapidOcrCache)\$(RapidOcrPackage).7z</RapidOcrArchive>
+    <RapidOcrDir>$(RapidOcrCache)\$(RapidOcrPackage)</RapidOcrDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <RapidOcrFile Include="RapidOCR-json.exe;models\ch_PP-OCRv4_det_infer.onnx;models\ch_ppocr_mobile_v2.0_cls_infer.onnx;models\rec_ch_PP-OCRv4_infer.onnx;models\dict_chinese.txt" />
+    <EmbeddedResource Include="@(RapidOcrFile->'$(RapidOcrDir)\%(Identity)');RapidOCR\ThirdPartyNotices.txt">
+      <LogicalName>SETUNA.RapidOCR.%(Filename)%(Extension)</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="RestoreRapidOCR" BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <MissingOcrFile Include="@(RapidOcrFile)" Condition="!Exists('$(RapidOcrDir)\%(Identity)')" />
+    </ItemGroup>
+    <DownloadFile Condition="'@(MissingOcrFile)' != '' and !Exists('$(RapidOcrArchive)')"
+                  SourceUrl="https://github.com/hiroi-sora/RapidOCR-json/releases/download/v0.2.0/$(RapidOcrPackage).7z"
+                  DestinationFolder="$(RapidOcrCache)" DestinationFileName="$(RapidOcrPackage).7z" />
+    <GetFileHash Condition="'@(MissingOcrFile)' != ''" Files="$(RapidOcrArchive)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="RapidOcrHash" />
+    </GetFileHash>
+    <Error Condition="'@(MissingOcrFile)' != '' and '$(RapidOcrHash)' != '7ad9b283d03436c6cd0296723188699299cb4e5cf9140b410c59543aa5793c40'"
+           Text="RapidOCR 校验失败，请重新下载 $(RapidOcrArchive)。" />
+    <Exec Condition="'@(MissingOcrFile)' != ''"
+          Command="&quot;$(SevenZip)&quot; x -y -o&quot;$(RapidOcrCache)&quot; &quot;$(RapidOcrArchive)&quot; @(RapidOcrFile->'$(RapidOcrPackage)\%(Identity)', ' ')" />
+  </Target>
+</Project>
