@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200007A RID: 122
 	partial class CompactStyleItemPanel
 	{
-		// Token: 0x060003F8 RID: 1016 RVA: 0x00019030 File Offset: 0x00017230
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -177,43 +175,30 @@
             ((System.ComponentModel.ISupportInitialize)(this.barOpacity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numOpacity)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000259 RID: 601
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x0400025A RID: 602
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x0400025B RID: 603
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x0400025C RID: 604
 		private global::System.Windows.Forms.TrackBar barOpacity;
 
-		// Token: 0x0400025D RID: 605
 		private global::System.Windows.Forms.GroupBox groupBox2;
 
-		// Token: 0x0400025E RID: 606
 		private global::System.Windows.Forms.PictureBox picPreview;
 
-		// Token: 0x0400025F RID: 607
 		private global::System.Windows.Forms.NumericUpDown numOpacity;
 
-		// Token: 0x04000263 RID: 611
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x04000264 RID: 612
 		private global::System.Windows.Forms.RadioButton rdoDashed;
 
-		// Token: 0x04000265 RID: 613
 		private global::System.Windows.Forms.RadioButton rdoSolid;
 
-		// Token: 0x04000266 RID: 614
 		private global::System.Windows.Forms.PictureBox picLineColor;
 
-		// Token: 0x04000267 RID: 615
 		private global::System.Windows.Forms.ColorDialog colorDialog1;
 	}
 }

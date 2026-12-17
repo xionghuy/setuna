@@ -5,15 +5,10 @@ using System.Windows.Forms;
 
 namespace SETUNA
 {
-    // Token: 0x02000045 RID: 69
     public partial class ClickCapture : BaseForm
     {
-        // Token: 0x14000016 RID: 22
-        // (add) Token: 0x0600027C RID: 636 RVA: 0x0000D5FA File Offset: 0x0000B7FA
-        // (remove) Token: 0x0600027D RID: 637 RVA: 0x0000D613 File Offset: 0x0000B813
         public event ClickCapture.ClipCaptureDelegate ClickCaptureEvent;
 
-        // Token: 0x0600027E RID: 638 RVA: 0x0000D62C File Offset: 0x0000B82C
         public ClickCapture(bool[] values)
         {
             InitializeComponent();
@@ -22,8 +17,6 @@ namespace SETUNA
             ClickPosition = ClickCapture.ClickPositionType.CP0;
         }
 
-        // Token: 0x17000069 RID: 105
-        // (set) Token: 0x0600027F RID: 639 RVA: 0x0000D658 File Offset: 0x0000B858
         public bool[] ClickFlags
         {
             set
@@ -43,7 +36,6 @@ namespace SETUNA
             }
         }
 
-        // Token: 0x06000280 RID: 640 RVA: 0x0000D6B8 File Offset: 0x0000B8B8
         private void timer1_Tick(object sender, EventArgs e)
         {
             if (Cursor.Position == LastMousePosition)
@@ -201,7 +193,6 @@ namespace SETUNA
                     base.Visible = true;
                 }
                 Refresh();
-                Console.WriteLine(base.Bounds.ToString());
             }
             CursorRect.Location = Cursor.Position;
             if (base.Bounds.IntersectsWith(CursorRect))
@@ -217,31 +208,22 @@ namespace SETUNA
             }
         }
 
-        // Token: 0x1700006A RID: 106
-        // (get) Token: 0x06000282 RID: 642 RVA: 0x0000DCE5 File Offset: 0x0000BEE5
-        // (set) Token: 0x06000281 RID: 641 RVA: 0x0000DCDC File Offset: 0x0000BEDC
         private ClickCapture.ClickPositionType ClickPosition { get; set; }
 
-        // Token: 0x1700006B RID: 107
-        // (get) Token: 0x06000284 RID: 644 RVA: 0x0000DCF6 File Offset: 0x0000BEF6
-        // (set) Token: 0x06000283 RID: 643 RVA: 0x0000DCED File Offset: 0x0000BEED
         private Point LastMousePosition { get; set; }
 
-        // Token: 0x06000285 RID: 645 RVA: 0x0000DCFE File Offset: 0x0000BEFE
         public void Restart()
         {
             base.Visible = true;
             timer1.Start();
         }
 
-        // Token: 0x06000286 RID: 646 RVA: 0x0000DD12 File Offset: 0x0000BF12
         public void Stop()
         {
             timer1.Stop();
             base.Visible = false;
         }
 
-        // Token: 0x06000287 RID: 647 RVA: 0x0000DD26 File Offset: 0x0000BF26
         private void ClickCapture_Click(object sender, EventArgs e)
         {
             if (ClickCaptureEvent != null)
@@ -250,88 +232,42 @@ namespace SETUNA
             }
         }
 
-        // Token: 0x06000288 RID: 648 RVA: 0x0000DD3D File Offset: 0x0000BF3D
-        private void ClickCapture_MouseEnter(object sender, EventArgs e)
-        {
-        }
-
-        // Token: 0x04000118 RID: 280
-        private const int AREASIZE = 1;
-
-        // Token: 0x04000119 RID: 281
         private bool CC7;
 
-        // Token: 0x0400011A RID: 282
         private bool CC8;
 
-        // Token: 0x0400011B RID: 283
         private bool CC9;
 
-        // Token: 0x0400011C RID: 284
         private bool CC4;
 
-        // Token: 0x0400011D RID: 285
         private bool CC6;
 
-        // Token: 0x0400011E RID: 286
         private bool CC1;
 
-        // Token: 0x0400011F RID: 287
         private bool CC2;
 
-        // Token: 0x04000120 RID: 288
         private bool CC3;
 
-        // Token: 0x04000121 RID: 289
         private Rectangle CursorRect;
 
-        // Token: 0x02000054 RID: 84
-        // (Invoke) Token: 0x06000311 RID: 785
         public delegate void ClipCaptureDelegate(object sender, EventArgs e);
 
-        // Token: 0x020000B0 RID: 176
         private class Win32Api
         {
-            // Token: 0x06000596 RID: 1430
             [DllImport("user32.dll")]
             public static extern bool SetWindowPos(int hWnd, int hWndAfter, int X, int Y, int cx, int cy, uint uFlags);
-
-            // Token: 0x04000376 RID: 886
-            public const uint SWP_NOSIZE = 1U;
-
-            // Token: 0x04000377 RID: 887
-            public const uint SWP_NOMOVE = 2U;
-
-            // Token: 0x04000378 RID: 888
-            public const uint SWP_SHOWWINDOW = 64U;
-
-            // Token: 0x04000379 RID: 889
-            public const uint SWP_NOACTIVATE = 16U;
-
-            // Token: 0x0400037A RID: 890
-            public const int HWND_TOP = 0;
         }
 
-        // Token: 0x020000B1 RID: 177
         private enum ClickPositionType
         {
-            // Token: 0x0400037C RID: 892
             CP7,
-            // Token: 0x0400037D RID: 893
             CP8,
-            // Token: 0x0400037E RID: 894
             CP9,
-            // Token: 0x0400037F RID: 895
             CP4,
-            // Token: 0x04000380 RID: 896
             CP6,
-            // Token: 0x04000381 RID: 897
             CP1,
-            // Token: 0x04000382 RID: 898
             CP2,
-            // Token: 0x04000383 RID: 899
             CP3,
-            // Token: 0x04000384 RID: 900
             CP0
         }
     }

@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.Option
 {
-	// Token: 0x02000050 RID: 80
 	partial class OptionForm
 	{
-		// Token: 0x060002D1 RID: 721 RVA: 0x0000F7FB File Offset: 0x0000D9FB
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && this.components != null)
@@ -13,7 +11,6 @@
 			base.Dispose(disposing);
 		}
 
-		// Token: 0x060002D2 RID: 722 RVA: 0x0000F81C File Offset: 0x0000DA1C
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -26,9 +23,6 @@
             this.tabControl1 = new com.clearunit.WithoutTabControl();
             this.pageAll = new System.Windows.Forms.TabPage();
             this.button2 = new System.Windows.Forms.Button();
-            this.groupBox13 = new System.Windows.Forms.GroupBox();
-            this.linkLabel2 = new System.Windows.Forms.LinkLabel();
-            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.checkBox_autoStartup = new System.Windows.Forms.CheckBox();
             this.checkBox_topMost = new System.Windows.Forms.CheckBox();
@@ -129,14 +123,13 @@
             this.lblMenuMenu = new System.Windows.Forms.Label();
             this.lblMenuScrap = new System.Windows.Forms.Label();
             this.lblMenuAll = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.sidebarLogo = new System.Windows.Forms.PictureBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.detailPanel.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.pageAll.SuspendLayout();
-            this.groupBox13.SuspendLayout();
             this.groupBox7.SuspendLayout();
             this.groupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDustBox)).BeginInit();
@@ -168,7 +161,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_fullscreenCursor)).BeginInit();
             this.groupBox15.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sidebarLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
@@ -261,7 +254,6 @@
             // 
             this.pageAll.BackColor = System.Drawing.Color.White;
             this.pageAll.Controls.Add(this.button2);
-            this.pageAll.Controls.Add(this.groupBox13);
             this.pageAll.Controls.Add(this.groupBox7);
             this.pageAll.Controls.Add(this.groupBox5);
             this.pageAll.Controls.Add(this.btnInitialize);
@@ -277,7 +269,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(21, 744);
+            this.button2.Location = new System.Drawing.Point(21, 604);
             this.button2.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(456, 66);
@@ -285,43 +277,6 @@
             this.button2.Text = "打开缓存目录";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // groupBox13
-            // 
-            this.groupBox13.Controls.Add(this.linkLabel2);
-            this.groupBox13.Controls.Add(this.linkLabel1);
-            this.groupBox13.Location = new System.Drawing.Point(21, 584);
-            this.groupBox13.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
-            this.groupBox13.Name = "groupBox13";
-            this.groupBox13.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
-            this.groupBox13.Size = new System.Drawing.Size(1058, 126);
-            this.groupBox13.TabIndex = 11;
-            this.groupBox13.TabStop = false;
-            this.groupBox13.Text = "信息";
-            // 
-            // linkLabel2
-            // 
-            this.linkLabel2.AutoSize = true;
-            this.linkLabel2.Location = new System.Drawing.Point(34, 88);
-            this.linkLabel2.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.linkLabel2.Name = "linkLabel2";
-            this.linkLabel2.Size = new System.Drawing.Size(73, 30);
-            this.linkLabel2.TabIndex = 1;
-            this.linkLabel2.TabStop = true;
-            this.linkLabel2.Text = "test";
-            this.toolTip1.SetToolTip(this.linkLabel2, "test");
-            // 
-            // linkLabel1
-            // 
-            this.linkLabel1.AutoSize = true;
-            this.linkLabel1.Location = new System.Drawing.Point(34, 42);
-            this.linkLabel1.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
-            this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(73, 30);
-            this.linkLabel1.TabIndex = 0;
-            this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "test";
-            this.toolTip1.SetToolTip(this.linkLabel1, "test");
             // 
             // groupBox7
             // 
@@ -407,7 +362,7 @@
             // 
             // btnInitialize
             // 
-            this.btnInitialize.Location = new System.Drawing.Point(622, 744);
+            this.btnInitialize.Location = new System.Drawing.Point(622, 604);
             this.btnInitialize.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.btnInitialize.Name = "btnInitialize";
             this.btnInitialize.Size = new System.Drawing.Size(456, 66);
@@ -1471,14 +1426,16 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(81)))), ((int)(((byte)(163)))), ((int)(((byte)(236)))));
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(244, 244, 245);
+            this.panel1.ForeColor = System.Drawing.Color.Black;
+            this.panel1.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
             this.panel1.Controls.Add(this.lblMenuMisc);
             this.panel1.Controls.Add(this.lblMenuStyle);
             this.panel1.Controls.Add(this.lblMenuCapture);
             this.panel1.Controls.Add(this.lblMenuMenu);
             this.panel1.Controls.Add(this.lblMenuScrap);
             this.panel1.Controls.Add(this.lblMenuAll);
-            this.panel1.Controls.Add(this.pictureBox1);
+            this.panel1.Controls.Add(this.sidebarLogo);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
@@ -1488,105 +1445,84 @@
             // 
             // lblMenuMisc
             // 
-            this.lblMenuMisc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuMisc.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuMisc.ForeColor = System.Drawing.Color.White;
-            this.lblMenuMisc.Location = new System.Drawing.Point(30, 276);
+            this.lblMenuMisc.Location = new System.Drawing.Point(18, 448);
             this.lblMenuMisc.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuMisc.Name = "lblMenuMisc";
-            this.lblMenuMisc.Size = new System.Drawing.Size(249, 34);
+            this.lblMenuMisc.Padding = new System.Windows.Forms.Padding(21, 0, 0, 0);
+            this.lblMenuMisc.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuMisc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuMisc.TabIndex = 6;
             this.lblMenuMisc.Text = "杂项设置";
-            this.lblMenuMisc.Click += new System.EventHandler(this.lblMenuMisc_Click);
-            this.lblMenuMisc.MouseEnter += new System.EventHandler(this.lblMenuMisc_MouseEnter);
-            this.lblMenuMisc.MouseLeave += new System.EventHandler(this.lblMenuMisc_MouseLeave);
             // 
             // lblMenuStyle
             // 
-            this.lblMenuStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuStyle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuStyle.ForeColor = System.Drawing.Color.White;
-            this.lblMenuStyle.Location = new System.Drawing.Point(68, 174);
+            this.lblMenuStyle.Location = new System.Drawing.Point(18, 278);
             this.lblMenuStyle.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuStyle.Name = "lblMenuStyle";
-            this.lblMenuStyle.Size = new System.Drawing.Size(249, 34);
+            this.lblMenuStyle.Padding = new System.Windows.Forms.Padding(60, 0, 0, 0);
+            this.lblMenuStyle.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuStyle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuStyle.TabIndex = 2;
             this.lblMenuStyle.Text = "创建自动操作";
-            this.lblMenuStyle.Click += new System.EventHandler(this.lblMenuStyle_Click);
-            this.lblMenuStyle.MouseEnter += new System.EventHandler(this.lblMenuStyle_MouseEnter);
-            this.lblMenuStyle.MouseLeave += new System.EventHandler(this.lblMenu_Clear);
             // 
             // lblMenuCapture
             // 
-            this.lblMenuCapture.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuCapture.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuCapture.ForeColor = System.Drawing.Color.White;
-            this.lblMenuCapture.Location = new System.Drawing.Point(30, 74);
+            this.lblMenuCapture.Location = new System.Drawing.Point(18, 108);
             this.lblMenuCapture.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuCapture.Name = "lblMenuCapture";
-            this.lblMenuCapture.Size = new System.Drawing.Size(249, 34);
+            this.lblMenuCapture.Padding = new System.Windows.Forms.Padding(21, 0, 0, 0);
+            this.lblMenuCapture.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuCapture.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuCapture.TabIndex = 5;
             this.lblMenuCapture.Text = "截取设置";
-            this.lblMenuCapture.Click += new System.EventHandler(this.lblMenuCapture_Click);
-            this.lblMenuCapture.MouseEnter += new System.EventHandler(this.lblMenuCapture_MouseEnter);
-            this.lblMenuCapture.MouseLeave += new System.EventHandler(this.lblMenu_Clear);
             // 
             // lblMenuMenu
             // 
-            this.lblMenuMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuMenu.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuMenu.ForeColor = System.Drawing.Color.White;
-            this.lblMenuMenu.Location = new System.Drawing.Point(68, 224);
+            this.lblMenuMenu.Location = new System.Drawing.Point(18, 363);
             this.lblMenuMenu.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuMenu.Name = "lblMenuMenu";
-            this.lblMenuMenu.Size = new System.Drawing.Size(249, 34);
+            this.lblMenuMenu.Padding = new System.Windows.Forms.Padding(60, 0, 0, 0);
+            this.lblMenuMenu.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuMenu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuMenu.TabIndex = 3;
             this.lblMenuMenu.Text = "参考图菜单";
-            this.lblMenuMenu.Click += new System.EventHandler(this.lblMenuMenu_Click);
-            this.lblMenuMenu.MouseEnter += new System.EventHandler(this.lblMenuMenu_MouseEnter);
-            this.lblMenuMenu.MouseLeave += new System.EventHandler(this.lblMenu_Clear);
             // 
             // lblMenuScrap
             // 
-            this.lblMenuScrap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuScrap.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuScrap.ForeColor = System.Drawing.Color.White;
-            this.lblMenuScrap.Location = new System.Drawing.Point(30, 124);
+            this.lblMenuScrap.Location = new System.Drawing.Point(18, 193);
             this.lblMenuScrap.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuScrap.Name = "lblMenuScrap";
-            this.lblMenuScrap.Size = new System.Drawing.Size(249, 34);
+            this.lblMenuScrap.Padding = new System.Windows.Forms.Padding(21, 0, 0, 0);
+            this.lblMenuScrap.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuScrap.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuScrap.TabIndex = 1;
             this.lblMenuScrap.Text = "参考图设置";
-            this.lblMenuScrap.Click += new System.EventHandler(this.lblMenuScrap_Click);
-            this.lblMenuScrap.MouseEnter += new System.EventHandler(this.lblMenuScrap_MouseEnter);
-            this.lblMenuScrap.MouseLeave += new System.EventHandler(this.lblMenu_Clear);
             // 
             // lblMenuAll
             // 
-            this.lblMenuAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(46)))), ((int)(((byte)(132)))), ((int)(((byte)(215)))));
             this.lblMenuAll.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblMenuAll.Font = new System.Drawing.Font("宋体", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(128)));
-            this.lblMenuAll.ForeColor = System.Drawing.Color.White;
-            this.lblMenuAll.Location = new System.Drawing.Point(30, 24);
+            this.lblMenuAll.Location = new System.Drawing.Point(18, 23);
             this.lblMenuAll.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             this.lblMenuAll.Name = "lblMenuAll";
-            this.lblMenuAll.Size = new System.Drawing.Size(249, 36);
+            this.lblMenuAll.Padding = new System.Windows.Forms.Padding(21, 0, 0, 0);
+            this.lblMenuAll.Size = new System.Drawing.Size(286, 80);
+            this.lblMenuAll.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblMenuAll.TabIndex = 0;
             this.lblMenuAll.Text = "常规";
-            this.lblMenuAll.Click += new System.EventHandler(this.lblMenuAll_Click);
-            this.lblMenuAll.MouseEnter += new System.EventHandler(this.lblMenuAll_MouseEnter);
-            this.lblMenuAll.MouseLeave += new System.EventHandler(this.lblMenu_Clear);
             // 
-            // pictureBox1
+            // sidebarLogo
             // 
-            this.pictureBox1.Image = global::SETUNA.Properties.Resources.OptionBG;
-            this.pictureBox1.Location = new System.Drawing.Point(-164, 0);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(664, 900);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 4;
-            this.pictureBox1.TabStop = false;
+            this.sidebarLogo.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.sidebarLogo.Location = new System.Drawing.Point(91, 700);
+            this.sidebarLogo.Name = "sidebarLogo";
+            this.sidebarLogo.Size = new System.Drawing.Size(140, 140);
+            this.sidebarLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.sidebarLogo.TabStop = false;
             // 
             // toolTip1
             // 
@@ -1616,8 +1552,6 @@
             this.detailPanel.ResumeLayout(false);
             this.tabControl1.ResumeLayout(false);
             this.pageAll.ResumeLayout(false);
-            this.groupBox13.ResumeLayout(false);
-            this.groupBox13.PerformLayout();
             this.groupBox7.ResumeLayout(false);
             this.groupBox7.PerformLayout();
             this.groupBox5.ResumeLayout(false);
@@ -1662,289 +1596,194 @@
             this.groupBox15.ResumeLayout(false);
             this.groupBox15.PerformLayout();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.sidebarLogo)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000156 RID: 342
 		private global::System.ComponentModel.IContainer components;
 
-		// Token: 0x04000157 RID: 343
 		private global::System.Windows.Forms.Panel panel2;
 
-		// Token: 0x04000158 RID: 344
 		private global::System.Windows.Forms.Button btnCancel;
 
-		// Token: 0x04000159 RID: 345
 		private global::System.Windows.Forms.Button btnOK;
 
-		// Token: 0x0400015A RID: 346
 		private global::System.Windows.Forms.Panel panel3;
 
-		// Token: 0x0400015B RID: 347
 		private global::System.Windows.Forms.Panel detailPanel;
 
-		// Token: 0x0400015C RID: 348
 		private global::com.clearunit.WithoutTabControl tabControl1;
 
-		// Token: 0x0400015D RID: 349
 		private global::System.Windows.Forms.TabPage pageStyle;
 
-		// Token: 0x0400015E RID: 350
 		private global::System.Windows.Forms.TabPage pageAll;
 
-		// Token: 0x0400015F RID: 351
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x04000160 RID: 352
 		private global::System.Windows.Forms.ListBox listStyleItems;
 
-		// Token: 0x04000161 RID: 353
 		private global::System.Windows.Forms.Button btnDeleteStyle;
 
-		// Token: 0x04000162 RID: 354
 		private global::System.Windows.Forms.Button btnNewStyle;
 
-		// Token: 0x04000163 RID: 355
 		private global::System.Windows.Forms.Button btnEditStyle;
 
-		// Token: 0x04000164 RID: 356
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x04000165 RID: 357
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x04000166 RID: 358
 		private global::System.Windows.Forms.GroupBox groupBox2;
 
-		// Token: 0x04000167 RID: 359
 		private global::System.Windows.Forms.ListBox listKeyItems;
 
-		// Token: 0x04000168 RID: 360
 		private global::System.Windows.Forms.CheckBox checkBox1;
 
-		// Token: 0x04000169 RID: 361
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x0400016B RID: 363
 		private global::System.Windows.Forms.TabPage pageScrap;
 
-		// Token: 0x0400016C RID: 364
 		private global::System.Windows.Forms.GroupBox groupBox4;
 
-		// Token: 0x0400016D RID: 365
 		private global::System.Windows.Forms.Label label7;
 
-		// Token: 0x0400016E RID: 366
 		private global::System.Windows.Forms.PictureBox picSelectAreaLineColor;
 
-		// Token: 0x0400016F RID: 367
 		private global::System.Windows.Forms.Label label10;
 
-		// Token: 0x04000170 RID: 368
 		private global::System.Windows.Forms.Label label9;
 
-		// Token: 0x04000171 RID: 369
 		private global::System.Windows.Forms.Label label8;
 
-		// Token: 0x04000172 RID: 370
 		private global::System.Windows.Forms.Label label12;
 
-		// Token: 0x04000173 RID: 371
 		private global::System.Windows.Forms.NumericUpDown numSelectAreaTrans;
 
-		// Token: 0x04000174 RID: 372
 		private global::System.Windows.Forms.PictureBox picSelectAreaBackColor;
 
-		// Token: 0x04000175 RID: 373
 		private global::System.Windows.Forms.RadioButton rdoSelLineTypeSolid;
 
-		// Token: 0x04000176 RID: 374
 		private global::System.Windows.Forms.RadioButton rdoSelLineTypeDotted;
 
-		// Token: 0x04000177 RID: 375
 		private global::System.Windows.Forms.GroupBox groupBox6;
 
-		// Token: 0x04000178 RID: 376
 		private global::System.Windows.Forms.RadioButton rdoExeTypeResident;
 
-		// Token: 0x04000179 RID: 377
 		private global::System.Windows.Forms.RadioButton rdoExeTypeApp;
 
-		// Token: 0x0400017A RID: 378
 		private global::System.Windows.Forms.TabPage pageScrapMenu;
 
-		// Token: 0x0400017B RID: 379
 		private global::System.Windows.Forms.GroupBox groupBox10;
 
-		// Token: 0x0400017C RID: 380
 		private global::System.Windows.Forms.GroupBox groupBox9;
 
-		// Token: 0x0400017D RID: 381
 		private global::System.Windows.Forms.GroupBox groupBox8;
 
-		// Token: 0x0400017E RID: 382
 		private global::System.Windows.Forms.Button btnScrapMenuMove;
 
-		// Token: 0x04000180 RID: 384
 		private global::System.Windows.Forms.Label label14;
 
-		// Token: 0x04000181 RID: 385
 		private global::System.Windows.Forms.NumericUpDown numDustBox;
 
-		// Token: 0x04000182 RID: 386
 		private global::System.Windows.Forms.CheckBox chkDustBox;
 
-		// Token: 0x04000183 RID: 387
 		private global::SETUNA.Main.SetunaListBox listScrapMenuList;
 
-		// Token: 0x04000184 RID: 388
 		private global::SETUNA.Main.SetunaListBox listScrapMenuStyles;
 
-		// Token: 0x04000185 RID: 389
 		private global::SETUNA.Main.SetunaListBox listScrapMenuItems;
 
-		// Token: 0x04000186 RID: 390
 		private global::SETUNA.Main.SetunaListBox listStyles;
 
-		// Token: 0x04000187 RID: 391
 		private global::System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
 
-		// Token: 0x04000188 RID: 392
 		private global::System.Windows.Forms.Panel pnlScrapStyle;
 
-		// Token: 0x04000189 RID: 393
 		private global::System.Windows.Forms.Panel panel4;
 
-		// Token: 0x0400018A RID: 394
 		private global::System.Windows.Forms.Button btnInitialize;
 
-		// Token: 0x0400018B RID: 395
 		private global::System.Windows.Forms.ComboBox cmbCreateStyle;
 
-		// Token: 0x0400018C RID: 396
 		private global::System.Windows.Forms.Label label4;
 
-		// Token: 0x0400018D RID: 397
 		private global::System.Windows.Forms.GroupBox groupBox11;
 
-		// Token: 0x0400018E RID: 398
 		private global::System.Windows.Forms.NumericUpDown numInactiveAlpha;
 
-		// Token: 0x0400018F RID: 399
 		private global::System.Windows.Forms.CheckBox chkInactiveAlphaChange;
 
-		// Token: 0x04000190 RID: 400
 		private global::System.Windows.Forms.NumericUpDown numMouseOverAlpha;
 
-		// Token: 0x04000191 RID: 401
 		private global::System.Windows.Forms.CheckBox chkMouseOverAlphaChange;
 
-		// Token: 0x04000192 RID: 402
 		private global::System.Windows.Forms.ComboBox cmbWClickStyle;
 
-		// Token: 0x04000193 RID: 403
 		private global::System.Windows.Forms.Label label5;
 
-		// Token: 0x04000194 RID: 404
 		private global::System.Windows.Forms.Label label11;
 
-		// Token: 0x04000195 RID: 405
 		private global::System.Windows.Forms.Label label6;
 
-		// Token: 0x04000196 RID: 406
 		private global::System.Windows.Forms.Label label15;
 
-		// Token: 0x04000197 RID: 407
 		private global::System.Windows.Forms.Label label13;
 
-		// Token: 0x04000198 RID: 408
 		private global::System.Windows.Forms.GroupBox groupBox3;
 
-		// Token: 0x04000199 RID: 409
 		private global::System.Windows.Forms.RadioButton rdoDupCapture;
 
-		// Token: 0x0400019A RID: 410
 		private global::System.Windows.Forms.RadioButton rdoDupNone;
 
-		// Token: 0x0400019B RID: 411
 		private global::System.Windows.Forms.CheckBox chkScrapImageDrag;
 
-		// Token: 0x0400019C RID: 412
 		private global::System.Windows.Forms.Button button1;
 
-		// Token: 0x0400019D RID: 413
 		private global::System.Windows.Forms.CheckBox chkShowMainWindow;
 
-		// Token: 0x0400019E RID: 414
 		private global::System.Windows.Forms.Panel panel1;
 
-		// Token: 0x0400019F RID: 415
 		private global::System.Windows.Forms.Label lblMenuScrap;
 
-		// Token: 0x040001A1 RID: 417
 		private global::System.Windows.Forms.Label lblMenuMenu;
 
-		// Token: 0x040001A2 RID: 418
 		private global::System.Windows.Forms.Label lblMenuStyle;
 
-		// Token: 0x040001A3 RID: 419
 		private global::System.Windows.Forms.Label lblComment;
 
-		// Token: 0x040001A4 RID: 420
-		private global::System.Windows.Forms.PictureBox pictureBox1;
+		private global::System.Windows.Forms.PictureBox sidebarLogo;
 
-		// Token: 0x040001A5 RID: 421
 		private global::System.Windows.Forms.Label lblMenuCapture;
 
-		// Token: 0x040001A6 RID: 422
 		private global::System.Windows.Forms.TabPage pageCapture;
 
-		// Token: 0x040001A7 RID: 423
 		private global::System.Windows.Forms.GroupBox groupBox7;
 
-		// Token: 0x040001A8 RID: 424
 		private global::System.Windows.Forms.GroupBox groupBox5;
 
-		// Token: 0x040001A9 RID: 425
 		private global::System.Windows.Forms.GroupBox groupBox12;
 
-		// Token: 0x040001AA RID: 426
 		private global::System.Windows.Forms.CheckBox chkCC3;
 
-		// Token: 0x040001AB RID: 427
 		private global::System.Windows.Forms.CheckBox chkCC1;
 
-		// Token: 0x040001AC RID: 428
 		private global::System.Windows.Forms.CheckBox chkCC9;
 
-		// Token: 0x040001AD RID: 429
 		private global::System.Windows.Forms.CheckBox chkCC7;
 
-		// Token: 0x040001AE RID: 430
 		private global::System.Windows.Forms.CheckBox chkCC6;
 
-		// Token: 0x040001AF RID: 431
 		private global::System.Windows.Forms.CheckBox chkCC4;
 
-		// Token: 0x040001B0 RID: 432
 		private global::System.Windows.Forms.CheckBox chkCC2;
 
-		// Token: 0x040001B1 RID: 433
 		private global::System.Windows.Forms.CheckBox chkCC8;
 
-		// Token: 0x040001B2 RID: 434
 		private global::System.Windows.Forms.Label label16;
 
-		// Token: 0x040001B3 RID: 435
 		private global::System.Windows.Forms.ToolTip toolTip1;
         private HotkeyControl hotkeyControl1;
         private System.Windows.Forms.CheckBox checkBox_autoStartup;
         private System.Windows.Forms.CheckBox checkBox_topMost;
-        private System.Windows.Forms.GroupBox groupBox13;
-        private System.Windows.Forms.LinkLabel linkLabel2;
-        private System.Windows.Forms.LinkLabel linkLabel1;
         private System.Windows.Forms.Button button2;
         private HotkeyControl hotkeyControl2;
         private System.Windows.Forms.Label label17;

@@ -5,20 +5,16 @@ using System.Windows.Forms;
 
 namespace SETUNA.Main.StyleItems
 {
-    // Token: 0x0200008F RID: 143
     internal partial class OpacityStyleItemPanel : ToolBoxForm
     {
-        // Token: 0x060004B0 RID: 1200 RVA: 0x0001FD16 File Offset: 0x0001DF16
         public OpacityStyleItemPanel()
         {
         }
 
-        // Token: 0x060004B1 RID: 1201 RVA: 0x0001FD1E File Offset: 0x0001DF1E
         public OpacityStyleItemPanel(COpacityStyleItem item) : base(item)
         {
         }
 
-        // Token: 0x060004B2 RID: 1202 RVA: 0x0001FD28 File Offset: 0x0001DF28
         protected override void SetStyleToForm(object style)
         {
             var copacityStyleItem = (COpacityStyleItem)style;
@@ -69,7 +65,6 @@ namespace SETUNA.Main.StyleItems
             imgScrap = SETUNA.Resources.Image.SampleImage;
         }
 
-        // Token: 0x060004B3 RID: 1203 RVA: 0x0001FFBC File Offset: 0x0001E1BC
         protected override object GetStyleFromForm()
         {
             var copacityStyleItem = new COpacityStyleItem();
@@ -85,7 +80,6 @@ namespace SETUNA.Main.StyleItems
             return copacityStyleItem;
         }
 
-        // Token: 0x060004B4 RID: 1204 RVA: 0x0002001C File Offset: 0x0001E21C
         private void rdoFixed_CheckedChanged(object sender, EventArgs e)
         {
             if (rdoFixed.Checked)
@@ -109,14 +103,12 @@ namespace SETUNA.Main.StyleItems
             numPreview.Enabled = true;
         }
 
-        // Token: 0x060004B5 RID: 1205 RVA: 0x000200F8 File Offset: 0x0001E2F8
         private void numOpacity_Enter(object sender, EventArgs e)
         {
             var numericUpDown = (NumericUpDown)sender;
             numericUpDown.Select(0, numericUpDown.Value.ToString().Length);
         }
 
-        // Token: 0x060004B6 RID: 1206 RVA: 0x00020126 File Offset: 0x0001E326
         private void OpacityStyleItemPanel_Shown(object sender, EventArgs e)
         {
             if (rdoFixed.Checked)
@@ -127,14 +119,12 @@ namespace SETUNA.Main.StyleItems
             numOpacity2.Focus();
         }
 
-        // Token: 0x060004B7 RID: 1207 RVA: 0x0002014E File Offset: 0x0001E34E
         private void barOpacity_Scroll(object sender, EventArgs e)
         {
             numOpacity.Value = barOpacity.Value;
             numOpacity2.Value = barOpacity2.Value;
         }
 
-        // Token: 0x060004B8 RID: 1208 RVA: 0x00020188 File Offset: 0x0001E388
         private void numOpacity_ValueChanged(object sender, EventArgs e)
         {
             if (barOpacity.Value != (int)numOpacity.Value)
@@ -151,7 +141,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060004B9 RID: 1209 RVA: 0x00020228 File Offset: 0x0001E428
         private void btnPreview_Click(object sender, EventArgs e)
         {
             if (numPreview.Value + numOpacity2.Value > numPreview.Maximum)
@@ -167,7 +156,6 @@ namespace SETUNA.Main.StyleItems
             numPreview.Value += numOpacity2.Value;
         }
 
-        // Token: 0x060004BA RID: 1210 RVA: 0x000202E0 File Offset: 0x0001E4E0
         private void picPreview_Paint(object sender, PaintEventArgs e)
         {
             if (imgBackground != null)
@@ -180,7 +168,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060004BB RID: 1211 RVA: 0x00020392 File Offset: 0x0001E592
         private void OpacityStyleItemPanel_FormClosed(object sender, FormClosedEventArgs e)
         {
             if (imgBackground != null)
@@ -191,7 +178,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060004BC RID: 1212 RVA: 0x000203B4 File Offset: 0x0001E5B4
         private void numPreview_ValueChanged(object sender, EventArgs e)
         {
             if (cm != null && ia != null)
@@ -202,16 +188,12 @@ namespace SETUNA.Main.StyleItems
             Refresh();
         }
 
-        // Token: 0x040002E9 RID: 745
         private System.Drawing.Image imgBackground;
 
-        // Token: 0x040002EA RID: 746
         private System.Drawing.Image imgScrap;
 
-        // Token: 0x040002EB RID: 747
         private ImageAttributes ia;
 
-        // Token: 0x040002EC RID: 748
         private ColorMatrix cm;
     }
 }

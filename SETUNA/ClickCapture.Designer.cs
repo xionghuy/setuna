@@ -1,9 +1,7 @@
 ﻿namespace SETUNA
 {
-	// Token: 0x02000045 RID: 69
 	partial class ClickCapture
 	{
-		// Token: 0x06000289 RID: 649 RVA: 0x0000DD3F File Offset: 0x0000BF3F
 		protected override void Dispose(bool disposing)
 		{
 			if (disposing && this.components != null)
@@ -13,7 +11,6 @@
 			base.Dispose(disposing);
 		}
 
-		// Token: 0x0600028A RID: 650 RVA: 0x0000DD60 File Offset: 0x0000BF60
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -42,15 +39,11 @@
             this.ShowInTaskbar = false;
             this.TopMost = true;
             this.Click += new System.EventHandler(this.ClickCapture_Click);
-            this.MouseEnter += new System.EventHandler(this.ClickCapture_MouseEnter);
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000123 RID: 291
 		private global::System.ComponentModel.IContainer components;
 
-		// Token: 0x04000124 RID: 292
 		private global::System.Windows.Forms.Timer timer1;
 	}
 }

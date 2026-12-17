@@ -10,14 +10,6 @@ using Svg;
 
 namespace SETUNA.Main
 {
-    class URLUtils
-    {
-        public const string OriginURL = "http://www.clearunit.com/clearup/setuna2/";
-
-        public const string NewURL = "https://www.github.com/tylearymf/setuna2/";
-    }
-
-
     static class BitmapUtils
     {
         public static Bitmap ScaleToSize(this Bitmap bitmap, int width, int height)
@@ -39,77 +31,50 @@ namespace SETUNA.Main
 
         public static Bitmap FromPath(string path)
         {
-            if (File.Exists(path))
+            if (!File.Exists(path))
             {
+                return null;
+            }
 
-                byte[] buffer = null;
-                MemoryStream stream = null;
-                Bitmap bitmap = null;
-
-                try
+            try
+            {
+                var buffer = File.ReadAllBytes(path);
+                var imageType = ImageUtils.GetImageType(buffer);
+                if (imageType == ImageType.WEBP)
                 {
-                    using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read))
-                    {
-                        buffer = new byte[fs.Length];
-                        stream = new MemoryStream(buffer);
-                        fs.CopyTo(stream);
-                        stream.Seek(0, SeekOrigin.Begin);
-                    }
+                    return WebPWrapper.WebP.Decode(buffer);
+                }
 
-                    var imageType = ImageUtils.GetImageType(buffer);
+                using (var stream = new MemoryStream(buffer, false))
+                {
                     switch (imageType)
                     {
-                        case ImageType.PNG:
-                            bitmap = new Bitmap(stream);
-                            break;
-                        case ImageType.WEBP:
-                            using (var webp = new WebPWrapper.WebP())
-                            {
-                                bitmap = webp.Decode(buffer);
-                            }
-                            break;
                         case ImageType.SVG:
-                            bitmap = SvgDocument.Open<SvgDocument>(stream).Draw();
-                            break;
+                            return SvgDocument.Open<SvgDocument>(stream).Draw();
                         case ImageType.PSD:
                             var psdFile = new System.Drawing.PSD.PsdFile();
                             psdFile.Load(path);
-                            bitmap = System.Drawing.PSD.ImageDecoder.DecodeImage(psdFile);
-                            break;
+                            return System.Drawing.PSD.ImageDecoder.DecodeImage(psdFile);
                         case ImageType.ICO:
                             using (var icon = new Icon(path))
                             {
-                                bitmap = icon.ToBitmap();
+                                return icon.ToBitmap();
                             }
-                            break;
                         case ImageType.TGA:
                             using (var reader = new BinaryReader(stream))
                             {
-                                var image = new TgaLib.TgaImage(reader);
-                                bitmap = image.GetBitmap().ToBitmap();
+                                return new TgaLib.TgaImage(reader).GetBitmap().ToBitmap();
                             }
-                            break;
                         default:
-                            bitmap = new Bitmap(stream);
-                            break;
-                    }
-
-                    return bitmap;
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex);
-                }
-                finally
-                {
-                    if (stream != null)
-                    {
-                        stream.Dispose();
+                            return new Bitmap(stream);
                     }
                 }
             }
-
-            return null;
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return null;
+            }
         }
 
         public static void DownloadImage(string url, Action<Bitmap> finished)

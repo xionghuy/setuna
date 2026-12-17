@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200008E RID: 142
 	partial class ScaleStyleItemPanel
 	{
-		// Token: 0x060004A9 RID: 1193 RVA: 0x0001E580 File Offset: 0x0001C780
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -193,43 +191,30 @@
             ((System.ComponentModel.ISupportInitialize)(this.barFixed)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numFixedScale)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x040002CE RID: 718
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x040002CF RID: 719
 		private global::System.Windows.Forms.RadioButton rdoIncrement;
 
-		// Token: 0x040002D0 RID: 720
 		private global::System.Windows.Forms.RadioButton rdoFixed;
 
-		// Token: 0x040002D1 RID: 721
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x040002D2 RID: 722
 		private global::System.Windows.Forms.TrackBar barFixed;
 
-		// Token: 0x040002D3 RID: 723
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x040002D4 RID: 724
 		private global::System.Windows.Forms.TrackBar barRelative;
 
-		// Token: 0x040002D5 RID: 725
 		private global::System.Windows.Forms.Label lblInterpolation;
 
-		// Token: 0x040002D6 RID: 726
 		private global::System.Windows.Forms.ComboBox cmbInterpolation;
 
-		// Token: 0x040002D7 RID: 727
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x040002D8 RID: 728
 		private global::System.Windows.Forms.NumericUpDown numRelativeScale;
 
-		// Token: 0x040002D9 RID: 729
 		private global::System.Windows.Forms.NumericUpDown numFixedScale;
 	}
 }

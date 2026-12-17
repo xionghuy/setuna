@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200000F RID: 15
 	partial class ImagePngStyleItemPanel
 	{
-		// Token: 0x060000CE RID: 206 RVA: 0x00005ACC File Offset: 0x00003CCC
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -189,49 +187,34 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000060 RID: 96
 		private global::System.Windows.Forms.Button btnRef;
 
-		// Token: 0x04000061 RID: 97
 		private global::System.Windows.Forms.TextBox txtFolder;
 
-		// Token: 0x04000062 RID: 98
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x04000063 RID: 99
 		private global::System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
 
-		// Token: 0x04000064 RID: 100
 		private global::System.Windows.Forms.CheckBox chkWindow;
 
-		// Token: 0x04000065 RID: 101
 		private global::System.Windows.Forms.CheckBox chkCopy;
 
-		// Token: 0x04000066 RID: 102
 		private global::System.Windows.Forms.ComboBox cmbDupli;
 
-		// Token: 0x04000067 RID: 103
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x04000068 RID: 104
 		private global::System.Windows.Forms.RadioButton rdoSaveAs;
 
-		// Token: 0x04000069 RID: 105
 		private global::System.Windows.Forms.TextBox txtName;
 
-		// Token: 0x0400006A RID: 106
 		private global::System.Windows.Forms.RadioButton rdoScrapName;
 
-		// Token: 0x0400006B RID: 107
 		private global::System.Windows.Forms.RadioButton rdoName;
 
-		// Token: 0x0400006C RID: 108
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x0400006D RID: 109
 		private global::System.Windows.Forms.GroupBox groupBox1;
 	}
 }

@@ -1,19 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000075 RID: 117
 	partial class PicasaBar
 	{
-		// Token: 0x060003E2 RID: 994 RVA: 0x00017DF0 File Offset: 0x00015FF0
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && this.components != null)
-			{
-				this.components.Dispose();
-			}
-			base.Dispose(disposing);
-		}
-
-		// Token: 0x060003E3 RID: 995 RVA: 0x00017E10 File Offset: 0x00016010
 		private void InitializeComponent()
 		{
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
@@ -66,21 +54,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
-
 		}
 
-		// Token: 0x04000234 RID: 564
-#pragma warning disable CS0649 // 从未对字段“PicasaBar.components”赋值，字段将一直保持其默认值 null
-		private global::System.ComponentModel.IContainer components;
-#pragma warning restore CS0649 // 从未对字段“PicasaBar.components”赋值，字段将一直保持其默认值 null
-
-		// Token: 0x04000235 RID: 565
 		private global::System.ComponentModel.BackgroundWorker backgroundWorker1;
 
-		// Token: 0x04000236 RID: 566
 		private global::System.Windows.Forms.PictureBox pictureBox1;
 
-		// Token: 0x04000237 RID: 567
 		private global::System.Windows.Forms.ProgressBar progressBar1;
 	}
 }

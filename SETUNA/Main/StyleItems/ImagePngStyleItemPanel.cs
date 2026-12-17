@@ -4,20 +4,16 @@ using System.Windows.Forms;
 
 namespace SETUNA.Main.StyleItems
 {
-    // Token: 0x0200000F RID: 15
     internal partial class ImagePngStyleItemPanel : ToolBoxForm
     {
-        // Token: 0x060000CF RID: 207 RVA: 0x00006329 File Offset: 0x00004529
         public ImagePngStyleItemPanel()
         {
         }
 
-        // Token: 0x060000D0 RID: 208 RVA: 0x00006331 File Offset: 0x00004531
         public ImagePngStyleItemPanel(CImagePngStyleItem item) : base(item)
         {
         }
 
-        // Token: 0x060000D1 RID: 209 RVA: 0x0000633C File Offset: 0x0000453C
         protected override void SetStyleToForm(object style)
         {
             var cimagePngStyleItem = (CImagePngStyleItem)style;
@@ -42,7 +38,6 @@ namespace SETUNA.Main.StyleItems
             txtName.Text = cimagePngStyleItem.FileName;
         }
 
-        // Token: 0x060000D2 RID: 210 RVA: 0x000063FC File Offset: 0x000045FC
         protected override object GetStyleFromForm()
         {
             var cimagePngStyleItem = new CImagePngStyleItem
@@ -68,12 +63,6 @@ namespace SETUNA.Main.StyleItems
             return cimagePngStyleItem;
         }
 
-        // Token: 0x060000D3 RID: 211 RVA: 0x00006498 File Offset: 0x00004698
-        private void barQuality_Scroll(object sender, EventArgs e)
-        {
-        }
-
-        // Token: 0x060000D4 RID: 212 RVA: 0x0000649C File Offset: 0x0000469C
         private void rdoSaveAs_CheckedChanged(object sender, EventArgs e)
         {
             if (rdoSaveAs.Checked)
@@ -92,7 +81,6 @@ namespace SETUNA.Main.StyleItems
             txtName.Enabled = false;
         }
 
-        // Token: 0x060000D5 RID: 213 RVA: 0x000064F8 File Offset: 0x000046F8
         private void btnRef_Click(object sender, EventArgs e)
         {
             folderBrowserDialog1.RootFolder = Environment.SpecialFolder.MyComputer;
@@ -103,7 +91,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060000D6 RID: 214 RVA: 0x0000654C File Offset: 0x0000474C
         protected override void OKCheck(ref bool cancel)
         {
             cancel = true;

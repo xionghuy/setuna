@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000092 RID: 146
 	partial class ImageJpegStyleItemPanel
 	{
-		// Token: 0x060004D3 RID: 1235 RVA: 0x00021B04 File Offset: 0x0001FD04
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -264,67 +262,46 @@
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.barQuality)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x0400030D RID: 781
 		private global::System.Windows.Forms.Button btnRef;
 
-		// Token: 0x0400030E RID: 782
 		private global::System.Windows.Forms.TextBox txtFolder;
 
-		// Token: 0x0400030F RID: 783
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x04000310 RID: 784
 		private global::System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
 
-		// Token: 0x04000311 RID: 785
 		private global::System.Windows.Forms.TrackBar barQuality;
 
-		// Token: 0x04000312 RID: 786
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x04000313 RID: 787
 		private global::System.Windows.Forms.CheckBox chkShowParam;
 
-		// Token: 0x04000314 RID: 788
 		private global::System.Windows.Forms.Label label6;
 
-		// Token: 0x04000315 RID: 789
 		private global::System.Windows.Forms.Label label5;
 
-		// Token: 0x04000316 RID: 790
 		private global::System.Windows.Forms.Label lblQuality;
 
-		// Token: 0x04000317 RID: 791
 		private global::System.Windows.Forms.CheckBox chkWindow;
 
-		// Token: 0x04000318 RID: 792
 		private global::System.Windows.Forms.CheckBox chkCopy;
 
-		// Token: 0x04000319 RID: 793
 		private global::System.Windows.Forms.ComboBox cmbDupli;
 
-		// Token: 0x0400031A RID: 794
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x0400031B RID: 795
 		private global::System.Windows.Forms.RadioButton rdoSaveAs;
 
-		// Token: 0x0400031C RID: 796
 		private global::System.Windows.Forms.TextBox txtName;
 
-		// Token: 0x0400031D RID: 797
 		private global::System.Windows.Forms.RadioButton rdoScrapName;
 
-		// Token: 0x0400031E RID: 798
 		private global::System.Windows.Forms.RadioButton rdoName;
 
-		// Token: 0x0400031F RID: 799
 		private global::System.Windows.Forms.Label label4;
 
-		// Token: 0x04000320 RID: 800
 		private global::System.Windows.Forms.GroupBox groupBox1;
 	}
 }

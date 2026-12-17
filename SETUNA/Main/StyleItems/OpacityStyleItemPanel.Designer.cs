@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200008F RID: 143
 	partial class OpacityStyleItemPanel
 	{
-		// Token: 0x060004AF RID: 1199 RVA: 0x0001F2A8 File Offset: 0x0001D4A8
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -226,52 +224,36 @@
             ((System.ComponentModel.ISupportInitialize)(this.numOpacity2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numOpacity)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x040002DA RID: 730
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x040002DB RID: 731
 		private global::System.Windows.Forms.RadioButton rdoIncrement;
 
-		// Token: 0x040002DC RID: 732
 		private global::System.Windows.Forms.RadioButton rdoFixed;
 
-		// Token: 0x040002DD RID: 733
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x040002DE RID: 734
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x040002DF RID: 735
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x040002E0 RID: 736
 		private global::System.Windows.Forms.NumericUpDown numOpacity2;
 
-		// Token: 0x040002E1 RID: 737
 		private global::System.Windows.Forms.TrackBar barOpacity;
 
-		// Token: 0x040002E2 RID: 738
 		private global::System.Windows.Forms.TrackBar barOpacity2;
 
-		// Token: 0x040002E3 RID: 739
 		private global::System.Windows.Forms.GroupBox groupBox2;
 
-		// Token: 0x040002E4 RID: 740
 		private global::System.Windows.Forms.Button btnPreview;
 
-		// Token: 0x040002E5 RID: 741
 		private global::System.Windows.Forms.PictureBox picPreview;
 
-		// Token: 0x040002E6 RID: 742
 		private global::System.Windows.Forms.Label label4;
 
-		// Token: 0x040002E7 RID: 743
 		private global::System.Windows.Forms.NumericUpDown numPreview;
 
-		// Token: 0x040002E8 RID: 744
 		private global::System.Windows.Forms.NumericUpDown numOpacity;
 	}
 }

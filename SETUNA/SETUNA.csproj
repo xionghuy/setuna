@@ -13,9 +13,8 @@
     <FileAlignment>512</FileAlignment>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>SETUNA.ico</ApplicationIcon>
+    <CodeAnalysisRuleSet Condition="'$(MSBuildRuntimeType)' != 'Core' and ('$(Platform)' == 'x64' or '$(Platform)' == 'x86')">MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <StartupObject>SETUNA.Program</StartupObject>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <TargetFrameworkProfile />
     <PublishUrl>publish\</PublishUrl>
@@ -62,7 +61,6 @@
     <PlatformTarget>x64</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
@@ -73,7 +71,6 @@
     <PlatformTarget>x64</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
@@ -84,7 +81,6 @@
     <PlatformTarget>x86</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
@@ -95,7 +91,6 @@
     <PlatformTarget>x86</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
@@ -110,7 +105,6 @@
       <HintPath>..\packages\Svg.2.2.1\lib\net35\Svg.dll</HintPath>
     </Reference>
     <Reference Include="System" />
-    <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Drawing.PSD, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Drawing.PSD.0.1.0\lib\net40\System.Drawing.PSD.dll</HintPath>
@@ -177,12 +171,6 @@
     <Compile Include="Main\CaptureForm.Designer.cs">
       <DependentUpon>CaptureForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\CaptureInfo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\CaptureInfo.Designer.cs">
-      <DependentUpon>CaptureInfo.cs</DependentUpon>
-    </Compile>
     <Compile Include="Main\CaptureSelLine.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -211,7 +199,6 @@
     <Compile Include="Main\ContextStyleMenuStrip.Designer.cs">
       <DependentUpon>ContextStyleMenuStrip.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\Extensions\ExtensionAttribute.cs" />
     <Compile Include="Main\Extensions\Extensions.cs" />
     <Compile Include="Main\HotkeyControl.cs">
       <SubType>UserControl</SubType>
@@ -225,8 +212,6 @@
     <Compile Include="Main\HotkeyMsg.Designer.cs">
       <DependentUpon>HotkeyMsg.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\IFormDeactivatedListener.cs" />
-    <Compile Include="Main\IFormActivatedListener.cs" />
     <Compile Include="Main\IScrapAddedListener.cs" />
     <Compile Include="Main\IScrapKeyPressEventListener.cs" />
     <Compile Include="Main\IScrapImageChangedListener.cs" />
@@ -270,8 +255,6 @@
     <Compile Include="Main\TextRecognition.cs" />
     <Compile Include="Main\ScrapEventArgs.cs" />
     <Compile Include="Main\ScrapKeyPressEventArgs.cs" />
-    <Compile Include="Main\ScrapMenuArgs.cs" />
-    <Compile Include="Main\ScrapMenuItem.cs" />
     <Compile Include="Main\ScrapSource.cs" />
     <Compile Include="Main\ScrapSourceImage.cs" />
     <Compile Include="Main\ScrapSourcePath.cs" />
@@ -280,14 +263,9 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Main\Startup\AutoStartup.cs" />
-    <Compile Include="Main\StyleItemEditListBox.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Main\StyleItemListBox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Main\StyleItems\AddLayerCommand.cs" />
-    <Compile Include="Main\StyleItems\AddTextLayerCommand.cs" />
     <Compile Include="Main\StyleItems\CCloseStyleItem.cs" />
     <Compile Include="Main\StyleItems\CCompactStyleItem.cs" />
     <Compile Include="Main\StyleItems\CCopyStyleItem.cs" />
@@ -316,18 +294,12 @@
     <Compile Include="Main\StyleItems\CopyStyleItemPanel.Designer.cs">
       <DependentUpon>CopyStyleItemPanel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\CPaintStyleItem.cs" />
     <Compile Include="Main\StyleItems\CPasteStyleItem.cs" />
     <Compile Include="Main\StyleItems\CPicasaUploaderStyleItem.cs" />
     <Compile Include="Main\StyleItems\CRotateStyleItem.cs" />
     <Compile Include="Main\StyleItems\CScaleStyleItem.cs" />
     <Compile Include="Main\StyleItems\CStyleItem.cs" />
-    <Compile Include="Main\StyleItems\CTimerStyleItem.cs" />
-    <Compile Include="Main\StyleItems\CToneReverseStyleItem.cs" />
     <Compile Include="Main\StyleItems\CTrimStyleItem.cs" />
-    <Compile Include="Main\StyleItems\CWindowStyleItem.cs" />
-    <Compile Include="Main\StyleItems\DeleteLayerCommand.cs" />
-    <Compile Include="Main\StyleItems\ILayer.cs" />
     <Compile Include="Main\StyleItems\ImageBmpStyleItemPanel.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -346,27 +318,11 @@
     <Compile Include="Main\StyleItems\ImageJpegStyleItemPanel.Designer.cs">
       <DependentUpon>ImageJpegStyleItemPanel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\ImagePngPreviewPanel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ImagePngPreviewPanel.Designer.cs">
-      <DependentUpon>ImagePngPreviewPanel.cs</DependentUpon>
-    </Compile>
     <Compile Include="Main\StyleItems\ImagePngStyleItemPanel.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Main\StyleItems\ImagePngStyleItemPanel.Designer.cs">
       <DependentUpon>ImagePngStyleItemPanel.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\IPaintToolWindow.cs" />
-    <Compile Include="Main\StyleItems\IScrapStyle.cs" />
-    <Compile Include="Main\StyleItems\IStyleItemPanel.cs" />
-    <Compile Include="Main\StyleItems\LayerCommand.cs" />
-    <Compile Include="Main\StyleItems\LayerRenameWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\LayerRenameWindow.Designer.cs">
-      <DependentUpon>LayerRenameWindow.cs</DependentUpon>
     </Compile>
     <Compile Include="Main\StyleItems\LoginInput.cs">
       <SubType>Form</SubType>
@@ -398,18 +354,6 @@
     <Compile Include="Main\StyleItems\OpacityStyleItemPanel.Designer.cs">
       <DependentUpon>OpacityStyleItemPanel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\PaintForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\PaintForm.Designer.cs">
-      <DependentUpon>PaintForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\PaintTool.cs" />
-    <Compile Include="Main\StyleItems\PenButton.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\PenTool.cs" />
-    <Compile Include="Main\StyleItems\PenToolCommand.cs" />
     <Compile Include="Main\StyleItems\PicasaBar.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -422,18 +366,11 @@
     <Compile Include="Main\StyleItems\PicasaStyleItemPanel.Designer.cs">
       <DependentUpon>PicasaStyleItemPanel.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\RenameLayerCommand.cs" />
     <Compile Include="Main\StyleItems\RotateStyleItemPanel.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Main\StyleItems\RotateStyleItemPanel.Designer.cs">
       <DependentUpon>RotateStyleItemPanel.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\SaveImageStyleItemPanel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\SaveImageStyleItemPanel.Designer.cs">
-      <DependentUpon>SaveImageStyleItemPanel.cs</DependentUpon>
     </Compile>
     <Compile Include="Main\StyleItems\ScaleStyleItemPanel.cs">
       <SubType>Form</SubType>
@@ -447,72 +384,16 @@
     <Compile Include="Main\StyleItems\ScrapDrawForm.Designer.cs">
       <DependentUpon>ScrapDrawForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintLayer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintLayer.Designer.cs">
-      <DependentUpon>ScrapPaintLayer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintLayerItem.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintPenTool.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintPenTool.Designer.cs">
-      <DependentUpon>ScrapPaintPenTool.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintTextLayerItem.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintTextTool.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintTextTool.Designer.cs">
-      <DependentUpon>ScrapPaintTextTool.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintToolBar.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintToolBar.Designer.cs">
-      <DependentUpon>ScrapPaintToolBar.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\ScrapPaintWindow.Designer.cs">
-      <DependentUpon>ScrapPaintWindow.cs</DependentUpon>
-    </Compile>
     <Compile Include="Main\StyleItems\StyleItemDictionary.cs" />
-    <Compile Include="Main\StyleItems\TextTool.cs" />
-    <Compile Include="Main\StyleItems\TextToolCommand.cs" />
-    <Compile Include="Main\StyleItems\TimerStyleItemPanel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\TimerStyleItemPanel.Designer.cs">
-      <DependentUpon>TimerStyleItemPanel.cs</DependentUpon>
-    </Compile>
     <Compile Include="Main\StyleItems\ToolBoxForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Main\StyleItems\ToolBoxForm.Designer.cs">
       <DependentUpon>ToolBoxForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Main\StyleItems\ToolCommand.cs" />
     <Compile Include="Main\StyleItems\TrimWindow.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Main\StyleItems\TrimWindow.Designer.cs">
-      <DependentUpon>TrimWindow.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\StyleItems\WindowStyleItemPanel.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Main\StyleItems\WindowStyleItemPanel.Designer.cs">
-      <DependentUpon>WindowStyleItemPanel.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Main\Style\CAllHideStyle.cs" />
-    <Compile Include="Main\Style\CAllShowStyle.cs" />
     <Compile Include="Main\Style\CCaptureStyle.cs" />
     <Compile Include="Main\Style\CCloseStyle.cs" />
     <Compile Include="Main\Style\CDustBoxStyle.cs" />
@@ -524,7 +405,6 @@
     <Compile Include="Main\Style\CSeparatorStyle.cs" />
     <Compile Include="Main\Style\CShutDownStyle.cs" />
     <Compile Include="Main\Style\CStyle.cs" />
-    <Compile Include="Main\Style\IStyleMenu.cs" />
     <Compile Include="Main\ToolStripAbstractList.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -540,37 +420,17 @@
     <Compile Include="Main\Common\WindowsAPI.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <DependentUpon>Settings.settings</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
     <Compile Include="Resources\Image.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Mainform.resx">
       <DependentUpon>Mainform.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Main\CaptureSelLine.resx">
-      <DependentUpon>CaptureSelLine.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Main\ContextStyleMenuStrip.resx">
       <DependentUpon>ContextStyleMenuStrip.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Main\Magnifier.resx">
-      <DependentUpon>Magnifier.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Main\Option\OptionForm.resx">
       <DependentUpon>OptionForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\CaptureForm.resx">
-      <DependentUpon>CaptureForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\CaptureInfo.resx">
-      <DependentUpon>CaptureInfo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\HotkeyMsg.resx">
-      <DependentUpon>HotkeyMsg.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main\Option\StyleEditForm.resx">
       <DependentUpon>StyleEditForm.cs</DependentUpon>
@@ -578,14 +438,8 @@
     <EmbeddedResource Include="Main\ScrapBase.resx">
       <DependentUpon>ScrapBase.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\CompactScrap.resx">
-      <DependentUpon>CompactScrap.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\CompactStyleItemPanel.resx">
       <DependentUpon>CompactStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\CopyStyleItemPanel.resx">
-      <DependentUpon>CopyStyleItemPanel.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\ImageBmpStyleItemPanel.resx">
       <DependentUpon>ImageBmpStyleItemPanel.cs</DependentUpon>
@@ -596,83 +450,14 @@
     <EmbeddedResource Include="Main\StyleItems\ImageJpegStyleItemPanel.resx">
       <DependentUpon>ImageJpegStyleItemPanel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ImagePngPreviewPanel.resx">
-      <DependentUpon>ImagePngPreviewPanel.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\ImagePngStyleItemPanel.resx">
       <DependentUpon>ImagePngStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\LayerRenameWindow.resx">
-      <DependentUpon>LayerRenameWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\LoginInput.resx">
-      <DependentUpon>LoginInput.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\MarginStyleItemPanel.resx">
       <DependentUpon>MarginStyleItemPanel.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\MoveStyleItemPanel.resx">
-      <DependentUpon>MoveStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\NothingStyleItemPanel.resx">
-      <DependentUpon>NothingStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\OpacityStyleItemPanel.resx">
-      <DependentUpon>OpacityStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\PaintForm.resx">
-      <DependentUpon>PaintForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Main\StyleItems\PicasaBar.resx">
       <DependentUpon>PicasaBar.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\PicasaStyleItemPanel.resx">
-      <DependentUpon>PicasaStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\RotateStyleItemPanel.resx">
-      <DependentUpon>RotateStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\SaveImageStyleItemPanel.resx">
-      <DependentUpon>SaveImageStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScaleStyleItemPanel.resx">
-      <DependentUpon>ScaleStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapDrawForm.resx">
-      <DependentUpon>ScrapDrawForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintLayer.resx">
-      <DependentUpon>ScrapPaintLayer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintLayerItem.resx">
-      <DependentUpon>ScrapPaintLayerItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintPenTool.resx">
-      <DependentUpon>ScrapPaintPenTool.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintTextLayerItem.resx">
-      <DependentUpon>ScrapPaintTextLayerItem.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintTextTool.resx">
-      <DependentUpon>ScrapPaintTextTool.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintToolBar.resx">
-      <DependentUpon>ScrapPaintToolBar.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ScrapPaintWindow.resx">
-      <DependentUpon>ScrapPaintWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\TimerStyleItemPanel.resx">
-      <DependentUpon>TimerStyleItemPanel.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\ToolBoxForm.resx">
-      <DependentUpon>ToolBoxForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\TrimWindow.resx">
-      <DependentUpon>TrimWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Main\StyleItems\WindowStyleItemPanel.resx">
-      <DependentUpon>WindowStyleItemPanel.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -692,20 +477,6 @@
     <None Include="app.config" />
     <None Include="app.manifest" />
     <None Include="packages.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\white.png" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Plugins\libwebp_x86.dll" />
@@ -735,8 +506,4 @@
           Command="&quot;$(SevenZip)&quot; a &quot;$(SetunaArchive)&quot; &quot;$(TargetFileName)&quot; &quot;$(TargetFileName).config&quot;" />
     <Copy SourceFiles="$(SetunaArchive)" DestinationFolder="$(MSBuildProjectDirectory)\..\publish" />
   </Target>
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-  </PropertyGroup>
 </Project>

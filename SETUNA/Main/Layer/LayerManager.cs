@@ -41,19 +41,6 @@ namespace SETUNA.Main.Layer
         public void DelayInit()
         {
             FormManager.Activated += FormManager_Activated;
-            FormManager.Deactivated += FormManager_Deactivated;
-        }
-
-        public void DeInit()
-        {
-            WindowManager.WindowActived -= WindowManager_WindowActived;
-            WindowManager.TopMostChanged -= WindowManager_TopMostChanged;
-            FormManager.Activated -= FormManager_Activated;
-            FormManager.Deactivated -= FormManager_Deactivated;
-
-            windowFilter = null;
-            sortingFormDatas = null;
-            formDic = null;
         }
 
 
@@ -71,7 +58,7 @@ namespace SETUNA.Main.Layer
         {
             if (maxSortingOrder > 1000)
             {
-                OptimizeLayerCounter();
+                maxSortingOrder = OptimizeLayerCounter(formDic.Values);
             }
 
             return ++maxSortingOrder;
@@ -79,7 +66,6 @@ namespace SETUNA.Main.Layer
 
         public void RefreshLayer()
         {
-            Console.WriteLine("RefreshLayer");
 
             sortingFormDatas.Clear();
             sortingFormDatas.AddRange(formDic.Values);
@@ -96,29 +82,24 @@ namespace SETUNA.Main.Layer
             }
         }
 
-        public void OptimizeLayerCounter()
+        internal static int OptimizeLayerCounter(IEnumerable<FormData> values)
         {
-            var forms = new List<FormData>(formDic.Values);
+            var forms = new List<FormData>(values);
             forms.Sort((x, y) => x.SortingOrder.CompareTo(y.SortingOrder));
 
-            var noDuplicates = new List<FormData>(forms);
-            for (var i = 0; i < noDuplicates.Count; i++)
+            // 相同层级的窗口仍在同一层，只去掉层级间的空隙。
+            var rank = -1;
+            var previous = 0;
+            foreach (var form in forms)
             {
-                var item = noDuplicates[i];
-                var removeCount = noDuplicates.RemoveAll(x => x.SortingOrder == item.SortingOrder && x != item);
+                if (rank < 0 || form.SortingOrder != previous)
+                {
+                    previous = form.SortingOrder;
+                    rank++;
+                }
+                form.SortingOrder = rank;
             }
-            maxSortingOrder = noDuplicates.Count - 1;
-
-            var sortingValueDic = new Dictionary<int, int>(noDuplicates.Count);
-            for (var i = 0; i < noDuplicates.Count; i++)
-            {
-                sortingValueDic.Add(noDuplicates[i].SortingOrder, i);
-            }
-
-            foreach (var item in forms)
-            {
-                item.SortingOrder = sortingValueDic[item.SortingOrder];
-            }
+            return rank;
         }
 
         void WindowManager_WindowActived(object sender, WindowInfo windowInfo)
@@ -193,7 +174,6 @@ namespace SETUNA.Main.Layer
 
         void FormManager_Showed(Form form)
         {
-            //Console.WriteLine("Showed:" + form); ;
 
             if (form != null)
             {
@@ -233,7 +213,6 @@ namespace SETUNA.Main.Layer
 
         void FormManager_Closed(Form form)
         {
-            //Console.WriteLine("Closed:" + form);
 
             if (form != null)
             {
@@ -243,7 +222,6 @@ namespace SETUNA.Main.Layer
 
         void FormManager_Activated(Form form)
         {
-            //Console.WriteLine("Activated:" + form);
 
             if (formDic.TryGetValue(form.Handle, out var formData))
             {
@@ -271,10 +249,6 @@ namespace SETUNA.Main.Layer
             }
         }
 
-        void FormManager_Deactivated(Form form)
-        {
-            //Console.WriteLine("Deactivated:" + form);
-        }
     }
 
     public class FormData

@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000090 RID: 144
 	partial class RotateStyleItemPanel
 	{
-		// Token: 0x060004BD RID: 1213 RVA: 0x00020410 File Offset: 0x0001E610
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -183,43 +181,30 @@
             this.groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picPreview)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x040002ED RID: 749
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x040002EE RID: 750
 		private global::System.Windows.Forms.Panel panel1;
 
-		// Token: 0x040002EF RID: 751
 		private global::System.Windows.Forms.RadioButton rdoRight90;
 
-		// Token: 0x040002F0 RID: 752
 		private global::System.Windows.Forms.RadioButton rdoNone;
 
-		// Token: 0x040002F1 RID: 753
 		private global::System.Windows.Forms.RadioButton rdo180;
 
-		// Token: 0x040002F2 RID: 754
 		private global::System.Windows.Forms.RadioButton rdoLeft90;
 
-		// Token: 0x040002F3 RID: 755
 		private global::System.Windows.Forms.CheckBox chkHorizon;
 
-		// Token: 0x040002F4 RID: 756
 		private global::System.Windows.Forms.CheckBox chkVertical;
 
-		// Token: 0x040002F5 RID: 757
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x040002F6 RID: 758
 		private global::System.Windows.Forms.GroupBox groupBox2;
 
-		// Token: 0x040002F7 RID: 759
 		private global::System.Windows.Forms.PictureBox picPreview;
 
-		// Token: 0x040002F8 RID: 760
 		private global::System.Windows.Forms.Label label1;
 	}
 }

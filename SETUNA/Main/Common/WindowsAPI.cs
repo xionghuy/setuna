@@ -8,17 +8,11 @@ namespace SETUNA.Main
 {
     public class WindowsAPI
     {
-        // Token: 0x06000459 RID: 1113
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern int SendMessage(System.IntPtr h, int m, System.IntPtr w, System.IntPtr l);
 
-        // Token: 0x0600045A RID: 1114
-        [DllImport("comctl32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        public static extern bool InitCommonControls();
-
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern bool SetProcessDPIAware();
-
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern IntPtr GetForegroundWindow();
@@ -31,9 +25,6 @@ namespace SETUNA.Main
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern int GetWindowTextLength(IntPtr hWnd);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-        private static extern int GetWindowModuleFileName(IntPtr hWnd, StringBuilder lpFilename, int nSize);
 
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         private static extern int GetClassName(IntPtr hWnd, StringBuilder lpFilename, int nSize);
@@ -77,26 +68,15 @@ namespace SETUNA.Main
             return builder.ToString();
         }
 
-        public static string GetModuleName(IntPtr hwnd)
-        {
-            var builder = new StringBuilder(1024);
-            var len = GetWindowModuleFileName(hwnd, builder, builder.Capacity);
-
-            return builder.ToString();
-        }
-
         public static string GetClassName(IntPtr hwnd)
         {
             var builder = new StringBuilder(1024);
-            var len = GetClassName(hwnd, builder, builder.Capacity);
+            GetClassName(hwnd, builder, builder.Capacity);
 
             return builder.ToString();
         }
 
-
         public const int GW_HWNDNEXT = 2;
-        public const int GW_HWNDPREV = 3;
-
         [DllImport("user32.dll")]
         public static extern IntPtr GetTopWindow(IntPtr hWnd);
 
@@ -121,11 +101,8 @@ namespace SETUNA.Main
             return hwnd;
         }
 
-
         [DllImport("user32.dll")]
         public static extern bool GetWindowRect(IntPtr hwnd, ref Rect rectangle);
-
-
 
         private const int CURSOR_SHOWING = 0x00000001;
         [DllImport("user32.dll")]
@@ -156,7 +133,6 @@ namespace SETUNA.Main
         public int Right { get; set; }
         public int Bottom { get; set; }
     }
-
 
     [StructLayout(LayoutKind.Sequential)]
     struct CURSORINFO

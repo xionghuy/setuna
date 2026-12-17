@@ -4,20 +4,16 @@ using System.Windows.Forms;
 
 namespace SETUNA.Main.StyleItems
 {
-    // Token: 0x02000093 RID: 147
     internal partial class PicasaStyleItemPanel : ToolBoxForm
     {
-        // Token: 0x060004DD RID: 1245 RVA: 0x00023130 File Offset: 0x00021330
         public PicasaStyleItemPanel()
         {
         }
 
-        // Token: 0x060004DE RID: 1246 RVA: 0x00023138 File Offset: 0x00021338
         public PicasaStyleItemPanel(CPicasaUploaderStyleItem item) : base(item)
         {
         }
 
-        // Token: 0x060004DF RID: 1247 RVA: 0x00023144 File Offset: 0x00021344
         protected override void SetStyleToForm(object style)
         {
             var cpicasaUploaderStyleItem = (CPicasaUploaderStyleItem)style;
@@ -38,7 +34,6 @@ namespace SETUNA.Main.StyleItems
             comboBox1.SelectedIndex = cpicasaUploaderStyleItem.Manage;
         }
 
-        // Token: 0x060004E0 RID: 1248 RVA: 0x000231CC File Offset: 0x000213CC
         protected override void OKCheck(ref bool cancel)
         {
             base.OKCheck(ref cancel);
@@ -55,7 +50,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060004E1 RID: 1249 RVA: 0x00023240 File Offset: 0x00021440
         protected override object GetStyleFromForm()
         {
             var cpicasaUploaderStyleItem = new CPicasaUploaderStyleItem();
@@ -74,7 +68,6 @@ namespace SETUNA.Main.StyleItems
             return cpicasaUploaderStyleItem;
         }
 
-        // Token: 0x060004E2 RID: 1250 RVA: 0x000232E0 File Offset: 0x000214E0
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             switch (comboBox1.SelectedIndex)
@@ -96,13 +89,11 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x060004E3 RID: 1251 RVA: 0x00023356 File Offset: 0x00021556
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Process.Start(linkLabel1.Text);
         }
 
-        // Token: 0x060004E4 RID: 1252 RVA: 0x00023369 File Offset: 0x00021569
         private void button1_Click(object sender, EventArgs e)
         {
             Clipboard.SetText(linkLabel1.Text);

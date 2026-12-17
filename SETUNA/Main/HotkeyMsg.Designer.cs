@@ -1,19 +1,7 @@
 ﻿namespace SETUNA.Main
 {
-	// Token: 0x02000051 RID: 81
 	partial class HotkeyMsg
 	{
-		// Token: 0x06000307 RID: 775 RVA: 0x00014BEC File Offset: 0x00012DEC
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && this.components != null)
-			{
-				this.components.Dispose();
-			}
-			base.Dispose(disposing);
-		}
-
-		// Token: 0x06000308 RID: 776 RVA: 0x00014C0C File Offset: 0x00012E0C
 		private void InitializeComponent()
 		{
             this.label1 = new System.Windows.Forms.Label();
@@ -77,7 +65,6 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::SETUNA.Properties.Resources.icon;
             this.pictureBox1.Location = new System.Drawing.Point(9, 9);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(48, 48);
@@ -99,6 +86,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Icon = global::SETUNA.Properties.Resources.AppIcon;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "HotkeyMsg";
@@ -107,30 +95,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
-
 		}
 
-		// Token: 0x040001BB RID: 443
-#pragma warning disable CS0649 // 从未对字段“HotkeyMsg.components”赋值，字段将一直保持其默认值 null
-		private global::System.ComponentModel.IContainer components;
-#pragma warning restore CS0649 // 从未对字段“HotkeyMsg.components”赋值，字段将一直保持其默认值 null
-
-		// Token: 0x040001BC RID: 444
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x040001BD RID: 445
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x040001BE RID: 446
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x040001BF RID: 447
 		private global::System.Windows.Forms.Button btnClose;
 
-		// Token: 0x040001C0 RID: 448
 		private global::System.Windows.Forms.Label lblKey;
 
-		// Token: 0x040001C1 RID: 449
 		private global::System.Windows.Forms.PictureBox pictureBox1;
 	}
 }

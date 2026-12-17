@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000091 RID: 145
 	partial class ImageJpegPreviewPanel
 	{
-		// Token: 0x060004C6 RID: 1222 RVA: 0x00020FD0 File Offset: 0x0001F1D0
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -15,7 +13,6 @@
             this.label5 = new System.Windows.Forms.Label();
             this.lblQuality = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
             this.lblSize = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.groupBox1.SuspendLayout();
@@ -61,8 +58,6 @@
             this.barQuality.Size = new System.Drawing.Size(173, 33);
             this.barQuality.TabIndex = 2;
             this.barQuality.TickFrequency = 10;
-            this.barQuality.Scroll += new System.EventHandler(this.barQuality_Scroll);
-            this.barQuality.ValueChanged += new System.EventHandler(this.barQuality_Scroll);
             // 
             // panel1
             // 
@@ -129,10 +124,6 @@
             this.label3.TabIndex = 1;
             this.label3.Text = "质量：";
             // 
-            // folderBrowserDialog1
-            // 
-            this.folderBrowserDialog1.RootFolder = System.Environment.SpecialFolder.ApplicationData;
-            // 
             // lblSize
             // 
             this.lblSize.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
@@ -156,7 +147,6 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
             this.MinimumSize = new System.Drawing.Size(290, 280);
             this.Name = "ImageJpegPreviewPanel";
-            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.ImageJpegPreviewPanel_FormClosed);
             this.Controls.SetChildIndex(this.cmdCancel, 0);
             this.Controls.SetChildIndex(this.cmdOK, 0);
             this.Controls.SetChildIndex(this.groupBox1, 0);
@@ -168,43 +158,29 @@
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPreview)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x040002FB RID: 763
-		private global::System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;
 
-		// Token: 0x040002FC RID: 764
 		private global::System.Windows.Forms.TrackBar barQuality;
 
-		// Token: 0x040002FD RID: 765
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x040002FE RID: 766
 		private global::System.Windows.Forms.Label label6;
 
-		// Token: 0x040002FF RID: 767
 		private global::System.Windows.Forms.Label label5;
 
-		// Token: 0x04000300 RID: 768
 		private global::System.Windows.Forms.Label lblQuality;
 
-		// Token: 0x04000301 RID: 769
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x04000303 RID: 771
 		private global::System.Windows.Forms.Panel panel1;
 
-		// Token: 0x04000304 RID: 772
 		private global::System.Windows.Forms.PictureBox picPreview;
 
-		// Token: 0x04000308 RID: 776
 		private global::System.Windows.Forms.Label lblSize;
 
-		// Token: 0x04000309 RID: 777
 		private global::System.Windows.Forms.Timer timer1;
 
-		// Token: 0x0400030A RID: 778
 		private global::System.ComponentModel.IContainer components;
 	}
 }

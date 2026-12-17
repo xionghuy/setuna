@@ -11,12 +11,6 @@ A best screenshot small tool (support high dpi screenshots)
 
 ---
 
-![效果图1](壁纸示例图/示例1.png)
-![效果图2](壁纸示例图/示例2.png)
-![效果图3](壁纸示例图/示例3.png)
-
----
-
 ## 版本说明
 - **SETUNA 3.x 版本的运行要求**（持续更新）([最新版 3.x 下载链接](https://github.com/tylearymf/SETUNA2/releases))
   
@@ -80,11 +74,13 @@ A best screenshot small tool (support high dpi screenshots)
 
   - ###### 从网站拖拽图片到某个截图中会自动创建截图（该功能需要联网，因为需要下载对应的网站图片）
   
-- 支持从图片格式 **JPEG**、**PNG**、**PSD** 、**GIF**、**BMP**、**ICO**、**TIFF**、**WEBP**、**SVG**、**TGA**、**SVG** 中创建截图
+- 支持从图片格式 **JPEG**、**PNG**、**PSD** 、**GIF**、**BMP**、**ICO**、**TIFF**、**WEBP**、**SVG**、**TGA** 中创建截图
 
 ---
 
-## 从源码构建离线识别组件
+## 从源码构建
+
+用 Visual Studio 打开 `SETUNA.sln`，安装 .NET Framework 4.7 开发工具包。在解决方案平台中选择 `x64` 或 `x86`。首次调试可选择 `x86`，按 `F5` 启动。发布时选择 `Release`，构建生成的压缩包位于 `publish` 目录。
 
 还原 NuGet 包并安装 7-Zip。首次构建时，MSBuild 会下载 RapidOCR-json v0.2.0 到 `packages` 目录，核对 SHA-256 后仅解压引擎与中英文模型，并将它们和许可声明嵌入主程序。离线构建时可提前把发行包 `RapidOCR-json_v0.2.0.7z` 放进该目录。程序运行时不会下载模型或上传截图。第三方许可见 [ThirdPartyNotices.txt](SETUNA/RapidOCR/ThirdPartyNotices.txt)。
 

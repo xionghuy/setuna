@@ -1,19 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000002 RID: 2
 	partial class ToolBoxForm
 	{
-		// Token: 0x06000001 RID: 1 RVA: 0x00002050 File Offset: 0x00000250
-		protected override void Dispose(bool disposing)
-		{
-			if (disposing && this.components != null)
-			{
-				this.components.Dispose();
-			}
-			base.Dispose(disposing);
-		}
-
-		// Token: 0x06000002 RID: 2 RVA: 0x00002070 File Offset: 0x00000270
 		private void InitializeComponent()
 		{
             this.cmdOK = new System.Windows.Forms.Button();
@@ -63,18 +51,10 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "ToolBoxForm1";
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000001 RID: 1
-#pragma warning disable CS0649 // 从未对字段“ToolBoxForm.components”赋值，字段将一直保持其默认值 null
-		private global::System.ComponentModel.IContainer components;
-#pragma warning restore CS0649 // 从未对字段“ToolBoxForm.components”赋值，字段将一直保持其默认值 null
-
-		// Token: 0x04000002 RID: 2
 		protected global::System.Windows.Forms.Button cmdOK;
 
-		// Token: 0x04000003 RID: 3
 		protected global::System.Windows.Forms.Button cmdCancel;
 	}
 }

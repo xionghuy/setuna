@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200000B RID: 11
 	partial class NothingStyleItemPanel
 	{
-		// Token: 0x060000B0 RID: 176 RVA: 0x00004CCC File Offset: 0x00002ECC
 		private void InitializeComponent()
 		{
             this.label1 = new System.Windows.Forms.Label();
@@ -38,10 +36,8 @@
             this.Controls.SetChildIndex(this.cmdCancel, 0);
             this.ResumeLayout(false);
             this.PerformLayout();
-
 		}
 
-		// Token: 0x0400004A RID: 74
 		private global::System.Windows.Forms.Label label1;
 	}
 }

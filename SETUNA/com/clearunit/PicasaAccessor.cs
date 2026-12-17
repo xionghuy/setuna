@@ -8,33 +8,22 @@ using System.Xml;
 
 namespace com.clearunit
 {
-    // Token: 0x02000076 RID: 118
     internal class PicasaAccessor
     {
-        // Token: 0x060003E4 RID: 996 RVA: 0x00018020 File Offset: 0x00016220
         public PicasaAccessor()
         {
             Auth = "";
             LoginErrorCode = PicasaLoginError.None;
         }
 
-        // Token: 0x17000099 RID: 153
-        // (get) Token: 0x060003E5 RID: 997 RVA: 0x0001803A File Offset: 0x0001623A
         private string LoginUrl => "https://www.google.com/accounts/ClientLogin";
 
-        // Token: 0x1700009A RID: 154
-        // (get) Token: 0x060003E6 RID: 998 RVA: 0x00018041 File Offset: 0x00016241
         private string Url => "https://picasaweb.google.com/data/feed/api/user/" + ID;
 
-        // Token: 0x1700009B RID: 155
-        // (get) Token: 0x060003E7 RID: 999 RVA: 0x00018053 File Offset: 0x00016253
         private string AlbumFeedUrl => "https://picasaweb.google.com/data/feed/api/user/" + ID + "?kind=album";
 
-        // Token: 0x1700009C RID: 156
-        // (get) Token: 0x060003E8 RID: 1000 RVA: 0x0001806A File Offset: 0x0001626A
         private string UploadUrl => "https://picasaweb.google.com/data/feed/api/user/" + ID + "/album/";
 
-        // Token: 0x060003E9 RID: 1001 RVA: 0x00018084 File Offset: 0x00016284
         public bool ClientLogin(string id, string pass)
         {
             ID = id;
@@ -159,7 +148,6 @@ namespace com.clearunit
             return result;
         }
 
-        // Token: 0x060003EA RID: 1002 RVA: 0x00018430 File Offset: 0x00016630
         public string CreateAlbum(string title, string description, bool isPublic)
         {
             if (Auth.Length == 0)
@@ -188,7 +176,6 @@ namespace com.clearunit
             return CreateAlbum(xmlDocument);
         }
 
-        // Token: 0x060003EB RID: 1003 RVA: 0x000185D0 File Offset: 0x000167D0
         private string CreateAlbum(XmlDocument document)
         {
             var result = "";
@@ -228,7 +215,6 @@ namespace com.clearunit
             return result;
         }
 
-        // Token: 0x060003EC RID: 1004 RVA: 0x0001872C File Offset: 0x0001692C
         public string ExistAlbum(string albumname)
         {
             if (Auth.Length == 0)
@@ -271,7 +257,6 @@ namespace com.clearunit
             return "";
         }
 
-        // Token: 0x060003ED RID: 1005 RVA: 0x000188B0 File Offset: 0x00016AB0
         public bool UploadPhoto(string album, string imgfile, BackgroundWorker bgw, int progress)
         {
             var result = false;
@@ -359,16 +344,12 @@ namespace com.clearunit
             return result;
         }
 
-        // Token: 0x04000238 RID: 568
         public PicasaLoginError LoginErrorCode;
 
-        // Token: 0x04000239 RID: 569
         public PicasaUploadError UploadErrorCode;
 
-        // Token: 0x0400023A RID: 570
         private string Auth;
 
-        // Token: 0x0400023B RID: 571
         private string ID;
     }
 }

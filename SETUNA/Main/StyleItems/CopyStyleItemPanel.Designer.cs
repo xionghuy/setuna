@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000012 RID: 18
 	partial class CopyStyleItemPanel
 	{
-		// Token: 0x060000D7 RID: 215 RVA: 0x00006664 File Offset: 0x00004864
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -52,13 +50,10 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000076 RID: 118
 		private global::System.Windows.Forms.CheckBox chkWindow;
 
-		// Token: 0x04000077 RID: 119
 		private global::System.Windows.Forms.GroupBox groupBox1;
 	}
 }

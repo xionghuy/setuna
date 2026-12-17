@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000003 RID: 3
 	partial class MarginStyleItemPanel
 	{
-		// Token: 0x0600000C RID: 12 RVA: 0x0000230C File Offset: 0x0000050C
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -175,43 +173,30 @@
             this.groupBox2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picPreview)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000004 RID: 4
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x04000005 RID: 5
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x04000006 RID: 6
 		private global::System.Windows.Forms.PictureBox pictureBox1;
 
-		// Token: 0x04000007 RID: 7
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x04000008 RID: 8
 		private global::System.Windows.Forms.ColorDialog colorDialog1;
 
-		// Token: 0x04000009 RID: 9
 		private global::System.Windows.Forms.GroupBox groupBox2;
 
-		// Token: 0x0400000A RID: 10
 		private global::System.Windows.Forms.PictureBox picPreview;
 
-		// Token: 0x0400000B RID: 11
 		private global::System.Windows.Forms.NumericUpDown numMargin;
 
-		// Token: 0x0400000F RID: 15
 		private global::System.Windows.Forms.RadioButton rdoWindow;
 
-		// Token: 0x04000010 RID: 16
 		private global::System.Windows.Forms.RadioButton rdoSolid;
 
-		// Token: 0x04000011 RID: 17
 		private global::System.Windows.Forms.RadioButton rdo3D;
 
-		// Token: 0x04000012 RID: 18
 		private global::System.Windows.Forms.CheckBox chkTopMost;
 	}
 }

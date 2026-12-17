@@ -5,15 +5,12 @@ using System.Windows.Forms;
 
 namespace SETUNA.Main.StyleItems
 {
-    // Token: 0x02000003 RID: 3
     internal partial class MarginStyleItemPanel : ToolBoxForm
     {
-        // Token: 0x0600000B RID: 11 RVA: 0x00002301 File Offset: 0x00000501
         public MarginStyleItemPanel(CMarginStyleItem style) : base(style)
         {
         }
 
-        // Token: 0x0600000D RID: 13 RVA: 0x00002AF8 File Offset: 0x00000CF8
         protected override void SetStyleToForm(object style)
         {
             var cmarginStyleItem = (CMarginStyleItem)style;
@@ -60,7 +57,6 @@ namespace SETUNA.Main.StyleItems
             frmPrev.Paint += Sample_Paint;
         }
 
-        // Token: 0x0600000E RID: 14 RVA: 0x00002CCC File Offset: 0x00000ECC
         protected override object GetStyleFromForm()
         {
             var cmarginStyleItem = new CMarginStyleItem
@@ -84,7 +80,6 @@ namespace SETUNA.Main.StyleItems
             return cmarginStyleItem;
         }
 
-        // Token: 0x0600000F RID: 15 RVA: 0x00002D58 File Offset: 0x00000F58
         private void pictureBox1_Click(object sender, EventArgs e)
         {
             var dialogResult = colorDialog1.ShowDialog();
@@ -95,7 +90,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x06000010 RID: 16 RVA: 0x00002D93 File Offset: 0x00000F93
         private void picPreview_Paint(object sender, PaintEventArgs e)
         {
             if (imgBackground != null)
@@ -104,7 +98,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x06000011 RID: 17 RVA: 0x00002DB5 File Offset: 0x00000FB5
         private void MarginStyleItemPanel_FormClosed(object sender, FormClosedEventArgs e)
         {
             if (imgBackground != null)
@@ -115,7 +108,6 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x06000012 RID: 18 RVA: 0x00002DD8 File Offset: 0x00000FD8
         private void ResizeSample()
         {
             if (frmPrev == null)
@@ -151,7 +143,6 @@ namespace SETUNA.Main.StyleItems
             frmPrev.Refresh();
         }
 
-        // Token: 0x06000013 RID: 19 RVA: 0x00002FD8 File Offset: 0x000011D8
         private void rdoWindow_CheckedChanged(object sender, EventArgs e)
         {
             if (rdoWindow.Checked)
@@ -169,7 +160,6 @@ namespace SETUNA.Main.StyleItems
             ResizeSample();
         }
 
-        // Token: 0x06000014 RID: 20 RVA: 0x0000303C File Offset: 0x0000123C
         private void Sample_Paint(object sender, PaintEventArgs e)
         {
             if (rdo3D.Checked)
@@ -182,16 +172,12 @@ namespace SETUNA.Main.StyleItems
             }
         }
 
-        // Token: 0x0400000C RID: 12
         private Form frmPrev;
 
-        // Token: 0x0400000D RID: 13
         private PictureBox picSample;
 
-        // Token: 0x0400000E RID: 14
         private System.Drawing.Image imgBackground;
 
-        // Token: 0x04000013 RID: 19
         private System.Drawing.Image imgScrap;
     }
 }

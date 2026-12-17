@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main
 {
-	// Token: 0x02000008 RID: 8
 	sealed partial class ScrapBase
 	{
-		// Token: 0x06000053 RID: 83 RVA: 0x000037E4 File Offset: 0x000019E4
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
@@ -47,13 +45,10 @@
             this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.pnlImg_MouseMove);
             this.MouseUp += new System.Windows.Forms.MouseEventHandler(this.pnlImg_MouseUp);
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x0400002D RID: 45
 		private global::System.Windows.Forms.Timer timOpacity;
 
-		// Token: 0x0400002E RID: 46
 		private global::System.ComponentModel.IContainer components;
 	}
 }

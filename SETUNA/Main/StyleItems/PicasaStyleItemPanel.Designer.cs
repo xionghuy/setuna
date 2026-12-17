@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x02000093 RID: 147
 	partial class PicasaStyleItemPanel
 	{
-		// Token: 0x060004DC RID: 1244 RVA: 0x00022AB0 File Offset: 0x00020CB0
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -147,37 +145,26 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x04000321 RID: 801
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x04000322 RID: 802
 		private global::System.Windows.Forms.Label label1;
 
-		// Token: 0x04000323 RID: 803
 		private global::System.Windows.Forms.TextBox txtID;
 
-		// Token: 0x04000324 RID: 804
 		private global::System.Windows.Forms.Label label2;
 
-		// Token: 0x04000325 RID: 805
 		private global::System.Windows.Forms.ComboBox comboBox1;
 
-		// Token: 0x04000326 RID: 806
 		private global::System.Windows.Forms.Label label3;
 
-		// Token: 0x04000327 RID: 807
 		private global::System.Windows.Forms.LinkLabel linkLabel1;
 
-		// Token: 0x04000328 RID: 808
 		private global::System.Windows.Forms.Label label4;
 
-		// Token: 0x04000329 RID: 809
 		private global::System.Windows.Forms.Button button1;
 
-		// Token: 0x0400032A RID: 810
 		private global::System.Windows.Forms.TextBox txtPass;
 	}
 }

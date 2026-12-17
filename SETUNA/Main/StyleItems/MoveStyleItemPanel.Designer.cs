@@ -1,9 +1,7 @@
 ﻿namespace SETUNA.Main.StyleItems
 {
-	// Token: 0x0200008D RID: 141
 	partial class MoveStyleItemPanel
 	{
-		// Token: 0x060004A1 RID: 1185 RVA: 0x0001DAFC File Offset: 0x0001BCFC
 		private void InitializeComponent()
 		{
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -142,34 +140,24 @@
             ((System.ComponentModel.ISupportInitialize)(this.numDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUp)).EndInit();
             this.ResumeLayout(false);
-
 		}
 
-		// Token: 0x040002C5 RID: 709
 		private global::System.Windows.Forms.GroupBox groupBox1;
 
-		// Token: 0x040002C6 RID: 710
 		private global::System.Windows.Forms.NumericUpDown numRight;
 
-		// Token: 0x040002C7 RID: 711
 		private global::System.Windows.Forms.NumericUpDown numLeft;
 
-		// Token: 0x040002C8 RID: 712
 		private global::System.Windows.Forms.NumericUpDown numDown;
 
-		// Token: 0x040002C9 RID: 713
 		private global::System.Windows.Forms.CheckBox chkRight;
 
-		// Token: 0x040002CA RID: 714
 		private global::System.Windows.Forms.CheckBox chkLeft;
 
-		// Token: 0x040002CB RID: 715
 		private global::System.Windows.Forms.CheckBox chkUp;
 
-		// Token: 0x040002CC RID: 716
 		private global::System.Windows.Forms.CheckBox chkDown;
 
-		// Token: 0x040002CD RID: 717
 		private global::System.Windows.Forms.NumericUpDown numUp;
 	}
 }
