@@ -494,6 +494,16 @@
     <Error Condition="!Exists('..\packages\Fody.6.8.1\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.8.1\build\Fody.targets'))" />
     <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props'))" />
   </Target>
+  <!-- 仅允许发布经过 Costura 处理、无需外置 DLL 的版本。 -->
+  <Target Name="VerifyMomentoSingleFile" BeforeTargets="PackageMomento" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <MomentoExternalDll Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" />
+    </ItemGroup>
+    <Error Condition="'$(DisableFody)' == 'true' Or '@(FodyRemovedReferenceCopyLocalPaths)' == ''"
+           Text="Costura 未嵌入依赖，已停止打包。请启用 Fody 并重新生成项目。" />
+    <Error Condition="'@(MomentoExternalDll)' != ''"
+           Text="存在未嵌入的 DLL，已停止打包：@(MomentoExternalDll)" />
+  </Target>
   <Target Name="PackageMomento" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'"
           Inputs="$(TargetPath);$(TargetPath).config;$(MSBuildProjectFullPath)"
           Outputs="$(MSBuildProjectDirectory)\..\publish\$(TargetName)_$(ConfigurationName)_$(PlatformName).zip">
