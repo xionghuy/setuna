@@ -1426,9 +1426,8 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(244, 244, 245);
+            MenuAppearance.StylePanel(this.panel1);
             this.panel1.ForeColor = System.Drawing.Color.Black;
-            this.panel1.Font = new System.Drawing.Font("Microsoft YaHei UI", 9F);
             this.panel1.Controls.Add(this.lblMenuMisc);
             this.panel1.Controls.Add(this.lblMenuStyle);
             this.panel1.Controls.Add(this.lblMenuCapture);

@@ -34,6 +34,15 @@ namespace Momento.Main
             Activate();
         }
 
+        internal bool CanMosaicAll => brush?.IsMosaic == true;
+
+        internal void MosaicAll()
+        {
+            brush?.SelectAll();
+            Invalidate();
+            Activate();
+        }
+
         internal void EndDrawing(bool apply)
         {
             var drawing = brush;
@@ -45,11 +54,14 @@ namespace Momento.Main
             brush = null;
             Cursor = Cursors.Default;
             tools.ShowDrawing(false);
-            if (apply && drawing.HasStrokes)
+            using (drawing)
             {
-                using (var result = drawing.Render(imgView))
+                if (apply && drawing.HasStrokes)
                 {
-                    Image = result;
+                    using (var result = drawing.Render(imgView))
+                    {
+                        Image = result;
+                    }
                 }
             }
             Invalidate();
@@ -61,6 +73,9 @@ namespace Momento.Main
             {
                 switch (keyData)
                 {
+                    case Keys.Control | Keys.A when CanMosaicAll:
+                        MosaicAll();
+                        return true;
                     case Keys.Control | Keys.Z:
                         UndoStroke();
                         return true;
@@ -168,6 +183,7 @@ namespace Momento.Main
 
         private void ImageAllDispose()
         {
+            brush?.Dispose();
             ImageDispose(ref imgView);
         }
 
@@ -419,8 +435,14 @@ namespace Momento.Main
             {
                 e.Graphics.Clear(Color.White);
             }
-            e.Graphics.DrawImage(imgView, ImageBounds);
-            brush?.Draw(e.Graphics, ImageBounds);
+            if (brush == null)
+            {
+                e.Graphics.DrawImage(imgView, ImageBounds);
+            }
+            else
+            {
+                brush.Draw(e.Graphics, ImageBounds, imgView);
+            }
 
             if (!_solidframe)
             {

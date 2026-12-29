@@ -15,7 +15,7 @@ namespace Momento.Main.Tests
         {
             var owner = new Rectangle(200, 70, 400, 300);
             var work = new Rectangle(0, 0, 1024, 768);
-            var bounds = ScrapTools.GetToolBounds(owner, work, new Size(36, 100), 4);
+            var bounds = ScrapTools.GetToolBounds(owner, work, new Size(36, 164), 4);
             Assert.AreEqual(new Point(604, 70), bounds.Location);
         }
 
@@ -125,11 +125,13 @@ namespace Momento.Main.Tests
             }
         }
 
-        [TestMethod]
-        public void RectangleIgnoresClicksAndDragsWithZeroArea()
+        [DataTestMethod]
+        [DataRow(false)]
+        [DataRow(true)]
+        public void BoxToolsIgnoreClicksAndDragsWithZeroArea(bool mosaic)
         {
             var view = new Rectangle(0, 0, 100, 50);
-            var frame = new ScrapBrush(view.Size, DrawingTool.Rectangle);
+            var frame = new ScrapBrush(view.Size, mosaic ? DrawingTool.Mosaic : DrawingTool.Rectangle);
             frame.Start(new Point(10, 10), view);
             frame.End();
             Assert.IsFalse(frame.HasStrokes);
@@ -139,6 +141,169 @@ namespace Momento.Main.Tests
                 frame.Move(end, view);
                 frame.End();
                 Assert.IsFalse(frame.HasStrokes);
+            }
+        }
+
+        [TestMethod]
+        public void MosaicFollowsReverseDragAtHalfScaleAndLeavesOutsidePixelsUntouched()
+        {
+            using (var original = new Bitmap(160, 80))
+            using (var brush = new ScrapBrush(original.Size, DrawingTool.Mosaic))
+            {
+                using (var g = Graphics.FromImage(original))
+                {
+                    g.Clear(Color.Blue);
+                }
+                var view = new Rectangle(3, 5, 80, 40);
+                brush.Start(new Point(63, 35), view);
+                brush.Move(new Point(10, 6), view);
+                brush.Move(new Point(23, 15), view);
+                using (var preview = new Bitmap(86, 50))
+                using (var g = Graphics.FromImage(preview))
+                {
+                    brush.Draw(g, view, original);
+                    Assert.AreNotEqual(Color.Blue.ToArgb(), preview.GetPixel(42, 20).ToArgb());
+                    Assert.AreEqual(Color.Blue.ToArgb(), preview.GetPixel(42, 10).ToArgb());
+                }
+                brush.End();
+                using (var result = brush.Render(original))
+                {
+                    Assert.AreNotEqual(Color.Blue.ToArgb(), result.GetPixel(40, 20).ToArgb());
+                    Assert.AreNotEqual(Color.Blue.ToArgb(), result.GetPixel(119, 59).ToArgb());
+                    Assert.AreEqual(Color.Blue.ToArgb(), result.GetPixel(79, 19).ToArgb());
+                    Assert.AreEqual(Color.Blue.ToArgb(), result.GetPixel(80, 60).ToArgb());
+                    Assert.AreEqual(Color.Blue.ToArgb(), original.GetPixel(79, 20).ToArgb());
+                }
+            }
+        }
+
+        [TestMethod]
+        public void MosaicFullyReplacesUnderlyingPixelsWithSharpOpaqueGrayBlocks()
+        {
+            using (var clear = new Bitmap(83, 79))
+            using (var colored = new Bitmap(clear.Width, clear.Height))
+            using (var brush = new ScrapBrush(clear.Size, DrawingTool.Mosaic))
+            {
+                using (var g = Graphics.FromImage(colored))
+                {
+                    g.Clear(Color.Red);
+                    g.FillRectangle(Brushes.Lime, 10, 12, 60, 20);
+                }
+                var view = new Rectangle(Point.Empty, clear.Size);
+                brush.Start(Point.Empty, view);
+                brush.Move(new Point(100, 100), view);
+                brush.End();
+                using (var first = brush.Render(clear))
+                using (var second = brush.Render(colored))
+                {
+                    int min = 255, max = 0;
+                    for (int y = 0; y < view.Height; y++)
+                    {
+                        for (int x = 0; x < view.Width; x++)
+                        {
+                            var pixel = first.GetPixel(x, y);
+                            Assert.AreEqual(pixel, second.GetPixel(x, y));
+                            Assert.AreEqual(255, pixel.A);
+                            Assert.IsTrue(pixel.R == pixel.G && pixel.G == pixel.B);
+                            Assert.AreEqual(first.GetPixel(x / 10 * 10, y / 10 * 10), pixel);
+                            min = Math.Min(min, pixel.R);
+                            max = Math.Max(max, pixel.R);
+                        }
+                    }
+                    Assert.IsTrue(max - min >= 230);
+                }
+            }
+        }
+
+        [TestMethod]
+        public void MosaicClipsAtEdgesAndUndoesOnlyLastSelection()
+        {
+            using (var original = new Bitmap(64, 32))
+            using (var brush = new ScrapBrush(original.Size, DrawingTool.Mosaic))
+            {
+                var view = new Rectangle(Point.Empty, original.Size);
+                brush.Start(new Point(40, 25), view);
+                brush.Move(new Point(-10, -10), view);
+                brush.End();
+                brush.Start(new Point(20, 10), view);
+                brush.Move(new Point(100, 80), view);
+                brush.End();
+                using (var both = brush.Render(original))
+                {
+                    Assert.AreEqual(255, both.GetPixel(0, 0).A);
+                    Assert.AreEqual(255, both.GetPixel(63, 31).A);
+                    brush.Undo();
+                    using (var result = brush.Render(original))
+                    {
+                        Assert.AreEqual(255, result.GetPixel(30, 15).A);
+                        Assert.AreEqual(both.GetPixel(30, 15), result.GetPixel(30, 15));
+                        Assert.AreEqual(original.GetPixel(63, 31), result.GetPixel(63, 31));
+                    }
+                }
+                brush.Undo();
+                Assert.IsFalse(brush.HasStrokes);
+            }
+        }
+
+        [TestMethod]
+        public void ColorMosaicAveragesEachBlockAndClipsPartialEdgeBlocks()
+        {
+            using (var image = new Bitmap(23, 13, System.Drawing.Imaging.PixelFormat.Format24bppRgb))
+            using (var brush = new ScrapBrush(image.Size, DrawingTool.ColorMosaic))
+            {
+                using (var g = Graphics.FromImage(image))
+                {
+                    g.Clear(Color.Red);
+                    g.FillRectangle(Brushes.Blue, 5, 0, 5, 10);
+                    g.FillRectangle(Brushes.Lime, 10, 0, 10, 10);
+                    g.FillRectangle(Brushes.Gold, 20, 10, 3, 3);
+                }
+                brush.SelectAll();
+                using (var result = brush.Render(image))
+                {
+                    var purple = Color.FromArgb(128, 0, 128).ToArgb();
+                    Assert.AreEqual(purple, result.GetPixel(0, 0).ToArgb());
+                    Assert.AreEqual(purple, result.GetPixel(9, 9).ToArgb());
+                    Assert.AreEqual(Color.Lime.ToArgb(), result.GetPixel(10, 9).ToArgb());
+                    Assert.AreEqual(Color.Red.ToArgb(), result.GetPixel(9, 10).ToArgb());
+                    Assert.AreEqual(Color.Gold.ToArgb(), result.GetPixel(22, 12).ToArgb());
+                    Assert.AreEqual(Color.Blue.ToArgb(), image.GetPixel(9, 9).ToArgb());
+                }
+            }
+        }
+
+        [TestMethod]
+        public void ColorMosaicRespectsAlphaAndUndoRestoresPreviousSelection()
+        {
+            using (var image = new Bitmap(30, 20))
+            using (var brush = new ScrapBrush(image.Size, DrawingTool.ColorMosaic))
+            {
+                using (var g = Graphics.FromImage(image))
+                {
+                    g.FillRectangle(Brushes.Red, 0, 0, 5, 20);
+                    g.FillRectangle(Brushes.Blue, 10, 0, 5, 20);
+                }
+                var view = new Rectangle(3, 4, 15, 10);
+                brush.Start(new Point(7, 12), view);
+                brush.Move(new Point(4, 5), view);
+                brush.End();
+                brush.SelectAll();
+                using (var result = brush.Render(image))
+                {
+                    Assert.AreEqual(Color.FromArgb(128, 255, 0, 0), result.GetPixel(3, 4));
+                    Assert.AreEqual(Color.FromArgb(128, 0, 0, 255), result.GetPixel(17, 12));
+                    Assert.AreEqual(0, result.GetPixel(24, 15).A);
+                }
+                brush.Undo();
+                using (var result = brush.Render(image))
+                {
+                    Assert.AreEqual(128, result.GetPixel(7, 8).A);
+                    Assert.AreEqual(0, result.GetPixel(8, 8).A);
+                    Assert.AreEqual(255, result.GetPixel(1, 8).A);
+                    Assert.AreEqual(0, result.GetPixel(17, 12).A);
+                }
+                brush.Undo();
+                Assert.IsFalse(brush.HasStrokes);
             }
         }
 

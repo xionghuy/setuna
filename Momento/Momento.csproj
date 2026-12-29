@@ -199,6 +199,7 @@
     <Compile Include="Main\ContextStyleMenuStrip.Designer.cs">
       <DependentUpon>ContextStyleMenuStrip.cs</DependentUpon>
     </Compile>
+    <Compile Include="Main\MenuAppearance.cs" />
     <Compile Include="Main\Extensions\Extensions.cs" />
     <Compile Include="Main\HotkeyControl.cs">
       <SubType>UserControl</SubType>

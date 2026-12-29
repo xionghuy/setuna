@@ -16,6 +16,9 @@ namespace Momento.Main
         private readonly ScrapBase scrap;
         private readonly Button rectangle;
         private readonly Button pen;
+        private readonly Button mosaic;
+        private readonly Button colorMosaic;
+        private readonly Button wholeImage;
         private readonly Button recognize;
         private readonly Button done;
         private readonly Button undo;
@@ -46,6 +49,11 @@ namespace Momento.Main
 
             rectangle = AddTool("框选", ScrapBrush.InkColor, (s, e) => scrap.BeginDrawing(DrawingTool.Rectangle));
             pen = AddTool("画笔", ScrapBrush.InkColor, (s, e) => scrap.BeginDrawing(DrawingTool.Pen));
+            mosaic = AddTool("马赛克", ScrapBrush.InkColor, (s, e) => scrap.BeginDrawing(DrawingTool.Mosaic));
+            hints.SetToolTip(mosaic, "灰阶马赛克（完全遮挡）");
+            colorMosaic = AddTool("彩色马赛克", Accent, (s, e) => scrap.BeginDrawing(DrawingTool.ColorMosaic));
+            hints.SetToolTip(colorMosaic, "彩色马赛克（保留原图色彩）");
+            wholeImage = AddTool("整图马赛克", Accent, (s, e) => scrap.MosaicAll(), "Ctrl+A");
             recognize = AddTool("提取文字", ScrapBrush.InkColor, RecognizeClick);
             done = AddTool("完成", Color.FromArgb(14, 151, 102), (s, e) => FinishDrawing(true), "Enter");
             undo = AddTool("撤销", Accent, (s, e) => scrap.UndoStroke(), "Ctrl+Z");
@@ -131,7 +139,8 @@ namespace Momento.Main
             }
             var work = Screen.FromControl(scrap).WorkingArea;
             int width = Px(reading ? 280 : 36);
-            int height = reading ? Math.Max(Px(200), Math.Min(scrap.Height, Px(440))) : Px(100);
+            int rows = !drawing ? 5 : scrap.CanMosaicAll ? 4 : 3;
+            int height = reading ? Math.Max(Px(200), Math.Min(scrap.Height, Px(440))) : Px(4) + Px(32) * rows;
             Bounds = GetToolBounds(scrap.Bounds, work, new Size(width, height), Px(4));
 
             if (reading)
@@ -147,13 +156,16 @@ namespace Momento.Main
                 int margin = (width - side) / 2;
                 (drawing ? done : rectangle).SetBounds(margin, margin, side, side);
                 (drawing ? undo : pen).SetBounds(margin, margin + side, side, side);
-                (drawing ? cancel : recognize).SetBounds(margin, margin + 2 * side, side, side);
+                (drawing ? cancel : mosaic).SetBounds(margin, margin + 2 * side, side, side);
+                (drawing ? wholeImage : colorMosaic).SetBounds(margin, margin + 3 * side, side, side);
+                recognize.SetBounds(margin, margin + 4 * side, side, side);
             }
         }
 
         private void SetMode()
         {
-            rectangle.Visible = pen.Visible = recognize.Visible = !drawing && !reading;
+            rectangle.Visible = pen.Visible = mosaic.Visible = colorMosaic.Visible = recognize.Visible = !drawing && !reading;
+            wholeImage.Visible = drawing && scrap.CanMosaicAll;
             done.Visible = undo.Visible = cancel.Visible = drawing;
             title.Visible = output.Visible = copy.Visible = close.Visible = reading;
             FollowScrap();
@@ -280,6 +292,13 @@ namespace Momento.Main
         {
             var button = (Button)sender;
             var g = e.Graphics;
+            if (button == wholeImage)
+            {
+                TextRenderer.DrawText(g, "整图", button.Font, button.ClientRectangle, button.ForeColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
+                    TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                return;
+            }
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.TranslateTransform(button.Width / 2f, button.Height / 2f);
             float scale = button.Width / 36f;
@@ -299,6 +318,22 @@ namespace Momento.Main
                         new Point(9, -5), new Point(-4, 8) });
                     g.DrawLine(stroke, 2, -6, 6, -2);
                     g.DrawLine(stroke, 1, 9, 9, 9);
+                }
+                else if (sender == mosaic || sender == colorMosaic)
+                {
+                    using (var tile = new SolidBrush(button.ForeColor))
+                    {
+                        for (int y = -1; y <= 1; y++)
+                        {
+                            for (int x = -1; x <= 1; x++)
+                            {
+                                var color = sender == mosaic ? button.ForeColor :
+                                    x == -1 ? Color.Coral : x == 0 ? Color.SeaGreen : Accent;
+                                tile.Color = (x + y) % 2 == 0 ? color : Color.FromArgb(110, color);
+                                g.FillRectangle(tile, x * 7 - 2.5f, y * 7 - 2.5f, 5, 5);
+                            }
+                        }
+                    }
                 }
                 else if (sender == recognize)
                 {

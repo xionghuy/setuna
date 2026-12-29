@@ -125,6 +125,7 @@ namespace Momento
             momentoIconMenu.Items.Add(new COptionStyle().GetToolStrip());
             momentoIconMenu.Items.Add(new ToolStripSeparator());
             momentoIconMenu.Items.Add(new CShutDownStyle().GetToolStrip());
+            MenuAppearance.StyleTray(momentoIconMenu);
         }
 
         private readonly Timer countdownTimer;

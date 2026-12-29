@@ -231,7 +231,7 @@ namespace Momento.Main.Option
             void UpdateSelection()
             {
                 item.BackColor = tabControl1.SelectedTab == page
-                    ? Color.FromArgb(224, 224, 226)
+                    ? MenuAppearance.Selected
                     : panel1.BackColor;
             }
 
@@ -241,7 +241,7 @@ namespace Momento.Main.Option
                 lblComment.Text = hint;
                 if (tabControl1.SelectedTab != page)
                 {
-                    item.BackColor = Color.FromArgb(234, 234, 236);
+                    item.BackColor = MenuAppearance.Hover;
                 }
             };
             item.MouseLeave += (s, e) =>
