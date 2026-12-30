@@ -11,7 +11,6 @@ namespace Momento.Main
     {
         Pen,
         Rectangle,
-        Mosaic,
         ColorMosaic
     }
 
@@ -24,7 +23,6 @@ namespace Momento.Main
         private readonly List<List<PointF>> strokes = new List<List<PointF>>();
         private List<PointF> current;
         private const int CellSize = 10;
-        private TextureBrush mosaic;
         private Bitmap colorGrid;
 
         public ScrapBrush(Size imageSize, DrawingTool tool = DrawingTool.Pen)
@@ -34,13 +32,11 @@ namespace Momento.Main
         }
 
         public bool HasStrokes => strokes.Count > 0;
-        public bool IsMosaic => tool == DrawingTool.Mosaic || tool == DrawingTool.ColorMosaic;
+        public bool IsMosaic => tool == DrawingTool.ColorMosaic;
         private bool IsBox => tool == DrawingTool.Rectangle || IsMosaic;
 
         public void Dispose()
         {
-            mosaic?.Dispose();
-            mosaic = null;
             colorGrid?.Dispose();
             colorGrid = null;
         }
@@ -209,12 +205,7 @@ namespace Momento.Main
                 graphics.ExcludeClip(selection);
                 graphics.DrawImage(image, new Rectangle(Point.Empty, imageSize));
                 graphics.Restore(beforeClip);
-                if (tool == DrawingTool.Mosaic)
-                {
-                    mosaic = mosaic ?? CreateMosaic();
-                    graphics.FillRegion(mosaic, selection);
-                }
-                else if (!selection.IsEmpty(graphics))
+                if (!selection.IsEmpty(graphics))
                 {
                     colorGrid = colorGrid ?? CreateColorGrid(image);
                     graphics.SetClip(selection, CombineMode.Intersect);
@@ -278,39 +269,6 @@ namespace Momento.Main
             finally
             {
                 source.UnlockBits(data);
-            }
-        }
-
-        private static TextureBrush CreateMosaic()
-        {
-            // 固定的不透明灰阶纹理，不采样底图。以原图为锚点，重叠框和拖动预览共用同一网格。
-            byte[,] shades =
-            {
-                { 148, 221, 255, 242, 202, 194, 150 },
-                { 238, 143, 157, 255, 255, 169, 187 },
-                { 133, 174,   0,   0, 179, 156, 180 },
-                { 174, 201, 193, 203, 227, 209, 227 },
-                { 187, 255,   0, 177, 205, 218, 181 },
-                { 197,  88, 234, 241,  95,  89, 180 },
-                { 136, 160, 220, 172, 180, 194, 161 }
-            };
-            // GDI+ 放大纹理时会插值，直接按原图尺寸画出每个实色方格。
-            using (var tile = new Bitmap(shades.GetLength(1) * CellSize, shades.GetLength(0) * CellSize, PixelFormat.Format24bppRgb))
-            {
-                using (var g = Graphics.FromImage(tile))
-                using (var fill = new SolidBrush(Color.Black))
-                {
-                    for (int y = 0; y < shades.GetLength(0); y++)
-                    {
-                        for (int x = 0; x < shades.GetLength(1); x++)
-                        {
-                            byte value = shades[y, x];
-                            fill.Color = Color.FromArgb(value, value, value);
-                            g.FillRectangle(fill, x * CellSize, y * CellSize, CellSize, CellSize);
-                        }
-                    }
-                }
-                return new TextureBrush(tile, WrapMode.Tile);
             }
         }
 

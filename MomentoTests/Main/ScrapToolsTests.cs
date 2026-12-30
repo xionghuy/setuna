@@ -15,7 +15,7 @@ namespace Momento.Main.Tests
         {
             var owner = new Rectangle(200, 70, 400, 300);
             var work = new Rectangle(0, 0, 1024, 768);
-            var bounds = ScrapTools.GetToolBounds(owner, work, new Size(36, 164), 4);
+            var bounds = ScrapTools.GetToolBounds(owner, work, new Size(36, 132), 4);
             Assert.AreEqual(new Point(604, 70), bounds.Location);
         }
 
@@ -131,7 +131,7 @@ namespace Momento.Main.Tests
         public void BoxToolsIgnoreClicksAndDragsWithZeroArea(bool mosaic)
         {
             var view = new Rectangle(0, 0, 100, 50);
-            var frame = new ScrapBrush(view.Size, mosaic ? DrawingTool.Mosaic : DrawingTool.Rectangle);
+            var frame = new ScrapBrush(view.Size, mosaic ? DrawingTool.ColorMosaic : DrawingTool.Rectangle);
             frame.Start(new Point(10, 10), view);
             frame.End();
             Assert.IsFalse(frame.HasStrokes);
@@ -144,16 +144,26 @@ namespace Momento.Main.Tests
             }
         }
 
+        private static void FillRedBlueStripes(Bitmap image)
+        {
+            using (var g = Graphics.FromImage(image))
+            {
+                g.Clear(Color.Blue);
+                for (int x = 0; x < image.Width; x += 10)
+                {
+                    g.FillRectangle(Brushes.Red, x, 0, 5, image.Height);
+                }
+            }
+        }
+
         [TestMethod]
         public void MosaicFollowsReverseDragAtHalfScaleAndLeavesOutsidePixelsUntouched()
         {
             using (var original = new Bitmap(160, 80))
-            using (var brush = new ScrapBrush(original.Size, DrawingTool.Mosaic))
+            using (var brush = new ScrapBrush(original.Size, DrawingTool.ColorMosaic))
             {
-                using (var g = Graphics.FromImage(original))
-                {
-                    g.Clear(Color.Blue);
-                }
+                FillRedBlueStripes(original);
+                var purple = Color.FromArgb(128, 0, 128);
                 var view = new Rectangle(3, 5, 80, 40);
                 brush.Start(new Point(63, 35), view);
                 brush.Move(new Point(10, 6), view);
@@ -162,55 +172,17 @@ namespace Momento.Main.Tests
                 using (var g = Graphics.FromImage(preview))
                 {
                     brush.Draw(g, view, original);
-                    Assert.AreNotEqual(Color.Blue.ToArgb(), preview.GetPixel(42, 20).ToArgb());
+                    Assert.AreEqual(purple, preview.GetPixel(42, 20));
                     Assert.AreEqual(Color.Blue.ToArgb(), preview.GetPixel(42, 10).ToArgb());
                 }
                 brush.End();
                 using (var result = brush.Render(original))
                 {
-                    Assert.AreNotEqual(Color.Blue.ToArgb(), result.GetPixel(40, 20).ToArgb());
-                    Assert.AreNotEqual(Color.Blue.ToArgb(), result.GetPixel(119, 59).ToArgb());
+                    Assert.AreEqual(purple, result.GetPixel(40, 20));
+                    Assert.AreEqual(purple, result.GetPixel(119, 59));
                     Assert.AreEqual(Color.Blue.ToArgb(), result.GetPixel(79, 19).ToArgb());
-                    Assert.AreEqual(Color.Blue.ToArgb(), result.GetPixel(80, 60).ToArgb());
+                    Assert.AreEqual(Color.Red.ToArgb(), result.GetPixel(80, 60).ToArgb());
                     Assert.AreEqual(Color.Blue.ToArgb(), original.GetPixel(79, 20).ToArgb());
-                }
-            }
-        }
-
-        [TestMethod]
-        public void MosaicFullyReplacesUnderlyingPixelsWithSharpOpaqueGrayBlocks()
-        {
-            using (var clear = new Bitmap(83, 79))
-            using (var colored = new Bitmap(clear.Width, clear.Height))
-            using (var brush = new ScrapBrush(clear.Size, DrawingTool.Mosaic))
-            {
-                using (var g = Graphics.FromImage(colored))
-                {
-                    g.Clear(Color.Red);
-                    g.FillRectangle(Brushes.Lime, 10, 12, 60, 20);
-                }
-                var view = new Rectangle(Point.Empty, clear.Size);
-                brush.Start(Point.Empty, view);
-                brush.Move(new Point(100, 100), view);
-                brush.End();
-                using (var first = brush.Render(clear))
-                using (var second = brush.Render(colored))
-                {
-                    int min = 255, max = 0;
-                    for (int y = 0; y < view.Height; y++)
-                    {
-                        for (int x = 0; x < view.Width; x++)
-                        {
-                            var pixel = first.GetPixel(x, y);
-                            Assert.AreEqual(pixel, second.GetPixel(x, y));
-                            Assert.AreEqual(255, pixel.A);
-                            Assert.IsTrue(pixel.R == pixel.G && pixel.G == pixel.B);
-                            Assert.AreEqual(first.GetPixel(x / 10 * 10, y / 10 * 10), pixel);
-                            min = Math.Min(min, pixel.R);
-                            max = Math.Max(max, pixel.R);
-                        }
-                    }
-                    Assert.IsTrue(max - min >= 230);
                 }
             }
         }
@@ -218,9 +190,11 @@ namespace Momento.Main.Tests
         [TestMethod]
         public void MosaicClipsAtEdgesAndUndoesOnlyLastSelection()
         {
-            using (var original = new Bitmap(64, 32))
-            using (var brush = new ScrapBrush(original.Size, DrawingTool.Mosaic))
+            using (var original = new Bitmap(70, 32))
+            using (var brush = new ScrapBrush(original.Size, DrawingTool.ColorMosaic))
             {
+                FillRedBlueStripes(original);
+                var purple = Color.FromArgb(128, 0, 128);
                 var view = new Rectangle(Point.Empty, original.Size);
                 brush.Start(new Point(40, 25), view);
                 brush.Move(new Point(-10, -10), view);
@@ -230,14 +204,14 @@ namespace Momento.Main.Tests
                 brush.End();
                 using (var both = brush.Render(original))
                 {
-                    Assert.AreEqual(255, both.GetPixel(0, 0).A);
-                    Assert.AreEqual(255, both.GetPixel(63, 31).A);
+                    Assert.AreEqual(purple, both.GetPixel(0, 0));
+                    Assert.AreEqual(purple, both.GetPixel(69, 31));
                     brush.Undo();
                     using (var result = brush.Render(original))
                     {
-                        Assert.AreEqual(255, result.GetPixel(30, 15).A);
+                        Assert.AreEqual(purple, result.GetPixel(30, 15));
                         Assert.AreEqual(both.GetPixel(30, 15), result.GetPixel(30, 15));
-                        Assert.AreEqual(original.GetPixel(63, 31), result.GetPixel(63, 31));
+                        Assert.AreEqual(original.GetPixel(69, 31), result.GetPixel(69, 31));
                     }
                 }
                 brush.Undo();
